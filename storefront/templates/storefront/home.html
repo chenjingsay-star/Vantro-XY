@@ -517,7 +517,7 @@
       {
         id: 'FRAGRANCES',
         title: 'FRAGRANCES',
-        subtitle: 'Jean Paul Gaultier ($110), Valentino ($80) & 1 Million ($50–$85).',
+        subtitle: 'Jean Paul Gaultier ($110), Valentino ($80) & 1 Million ($74.99).',
         image: REAL_PHOTOS.jpgUltraMale
       },
       {
@@ -795,14 +795,12 @@
       },
       {
         id: 'vnt-1-million',
-        name: '1 Million Eau de Toilette & Parfum',
+        name: '1 Million',
         brand: 'Paco Rabanne',
         category: 'FRAGRANCES',
-        price: 50.00,
+        price: 74.99,
         sizePrices: {
-          '50mL': 50.00,
-          '100mL': 74.99,
-          '200mL': 85.00
+          '100mL': 74.99
         },
         stock: 26,
         featured: true,
@@ -815,18 +813,14 @@
           REAL_PHOTOS.oneMillionBottle
         ],
         colors: ['Classic Gold Ingot'],
-        sizes: ['50mL', '100mL', '200mL'],
-        description: 'The iconic gold-bar fragrance blending sparkling blood mandarin, warm cinnamon spice, rose, and rich amber leather. Select 50mL ($50), 100mL ($74.99), or 200mL ($85) below.',
+        sizes: ['100mL'],
+        description: 'The iconic gold-bar fragrance blending sparkling blood mandarin, warm cinnamon spice, rose, and rich amber leather. Available in one size: 100mL ($74.99 AUD).',
         specs: {
-          '50mL Option': '$50.00 AUD',
-          '100mL Option': '$74.99 AUD',
-          '200mL Mega Bottle': '$85.00 AUD',
+          'Size': '100mL',
+          'Price': '$74.99 AUD',
           'Key Notes': 'Blood Mandarin, Cinnamon, Amber & Leather'
         },
-        reviews: [
-          { user: 'Ryan O’Connor (Perth, WA)', rating: 5, comment: 'Grabbed the 200mL for $85—massive gold bar bottle that will last me all year.' },
-          { user: 'Tahlia Jenkins (Brisbane, QLD)', rating: 5, comment: 'Bought the 100mL for my partner, smells incredible and arrived in 3 days.' }
-        ]
+        reviews: []
       },
       {
         id: 'vnt-moncler-beanie',
@@ -1259,6 +1253,48 @@
       localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
     }
 
+    // Keep the 1 Million catalog entry to its single available 100mL size.
+    const oneMillionProduct = state.products.find(product => product.id === 'vnt-1-million');
+    if (oneMillionProduct) {
+      Object.assign(oneMillionProduct, {
+        name: '1 Million',
+        price: 74.99,
+        sizePrices: { '100mL': 74.99 },
+        sizes: ['100mL'],
+        description: 'The iconic gold-bar fragrance blending sparkling blood mandarin, warm cinnamon spice, rose, and rich amber leather. Available in one size: 100mL ($74.99 AUD).',
+        specs: {
+          'Size': '100mL',
+          'Price': '$74.99 AUD',
+          'Key Notes': 'Blood Mandarin, Cinnamon, Amber & Leather'
+        },
+        reviews: [],
+        reviewCount: 0,
+        rating: null
+      });
+      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
+
+      const oneMillionCartItems = state.cart.filter(item => item.productId === oneMillionProduct.id);
+      if (oneMillionCartItems.length > 0) {
+        const quantity = Math.min(
+          oneMillionProduct.stock,
+          oneMillionCartItems.reduce((total, item) => total + item.qty, 0)
+        );
+        const color = (oneMillionProduct.colors && oneMillionProduct.colors[0]) || 'Classic Gold Ingot';
+        state.cart = state.cart.filter(item => item.productId !== oneMillionProduct.id);
+        if (quantity > 0) {
+          state.cart.push({
+            key: `${oneMillionProduct.id}__${color}__100mL`,
+            productId: oneMillionProduct.id,
+            qty: quantity,
+            color,
+            size: '100mL',
+            unitPrice: 74.99
+          });
+        }
+        localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart));
+      }
+    }
+
     function getUnitPrice(product, selectedSize) {
       if (!product) return 0;
       if (product.sizePrices && selectedSize && product.sizePrices[selectedSize] !== undefined) {
@@ -1272,6 +1308,7 @@
         const vals = Object.values(product.sizePrices);
         const min = Math.min(...vals);
         const max = Math.max(...vals);
+        if (min === max) return formatAUD(min);
         return `${formatAUD(min)} – ${formatAUD(max)}`;
       }
       return formatAUD(product.price);
