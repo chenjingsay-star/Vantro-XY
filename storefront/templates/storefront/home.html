@@ -472,10 +472,10 @@
       headphoneBlack: '{% static "storefront/images/bluetooth-headphone-black.webp" %}',
       pradaGlasses: '{% static "storefront/images/prada-symbole.jpg" %}',
       pradaGlassesAlt: '{% static "storefront/images/prada-symbole.jpg" %}',
-      jpgUltraMale: '{% static "storefront/images/jpg-ultra-male.webp" %}',
-      jpgLeBeau: '{% static "storefront/images/jpg-ultra-male.webp" %}',
-      jpgLeMaleLeParfum: '{% static "storefront/images/jpg-ultra-male.webp" %}',
-      jpgLeMaleElixir: '{% static "storefront/images/jpg-ultra-male.webp" %}',
+      jpgUltraMale: '{% static "storefront/images/jpg-le-male-le-parfum.webp" %}',
+      jpgLeBeau: '{% static "storefront/images/jpg-le-beau-le-parfum.webp" %}',
+      jpgLeMaleLeParfum: '{% static "storefront/images/jpg-le-male-le-parfum.webp" %}',
+      jpgLeMaleElixir: '{% static "storefront/images/jpg-le-male-elixir.jpg" %}',
       jpgLeMaleNoir: '{% static "storefront/images/jpg-ultra-male.webp" %}',
       jpgClassique: '{% static "storefront/images/jpg-ultra-male.webp" %}',
       valentinoBottle: '{% static "storefront/images/valentino-coral-fantasy.jpg" %}',
@@ -579,7 +579,7 @@
       {
         productId: 'vnt-jpg-fragrance',
         badge: 'FRAGRANCES',
-        title: 'JPG Fragrance Trio',
+        title: 'Jean Paul Gaultier',
         priceLabel: 'From $50.00 AUD',
         subtitle: '50mL, 100mL & 200mL Designer Bottles',
         category: 'FRAGRANCES',
@@ -694,7 +694,7 @@
       },
       {
         id: 'vnt-jpg-fragrance',
-        name: 'Jean Paul Gaultier Fragrance Trio',
+        name: 'Jean Paul Gaultier',
         brand: 'Jean Paul Gaultier',
         category: 'FRAGRANCES',
         price: 110.00,
@@ -704,13 +704,13 @@
         isNew: false,
         rating: 5.0,
         reviewCount: 74,
-        image: REAL_PHOTOS.jpgLeBeau,
-        gallery: [REAL_PHOTOS.jpgLeBeau, REAL_PHOTOS.jpgLeMaleLeParfum, REAL_PHOTOS.jpgLeMaleElixir],
-        colors: ['Le Beau Le Parfum', 'Le Male Le Parfum (Black)', 'Le Male Elixir (Gold)'],
+        image: REAL_PHOTOS.jpgLeMaleLeParfum,
+        gallery: [REAL_PHOTOS.jpgLeMaleLeParfum, REAL_PHOTOS.jpgLeMaleElixir, REAL_PHOTOS.jpgLeBeau],
+        colors: ['Le Male Le Parfum', 'Le Male Elixir', 'Le Beau Le Parfum'],
         variantImages: {
-          'Le Beau Le Parfum': REAL_PHOTOS.jpgLeBeau,
-          'Le Male Le Parfum (Black)': REAL_PHOTOS.jpgLeMaleLeParfum,
-          'Le Male Elixir (Gold)': REAL_PHOTOS.jpgLeMaleElixir
+          'Le Male Le Parfum': REAL_PHOTOS.jpgLeMaleLeParfum,
+          'Le Male Elixir': REAL_PHOTOS.jpgLeMaleElixir,
+          'Le Beau Le Parfum': REAL_PHOTOS.jpgLeBeau
         },
         sizes: ['75mL', '125mL'],
         description: 'Choose one of three Jean Paul Gaultier fragrances. Select an option to preview its matching bottle photo. These are sample choices for the demo storefront.',
@@ -1061,6 +1061,28 @@
           'Colour options': 'White, Blue, Black',
           'Product photos': 'Each colour selection shows its matching photo'
         },
+        reviews: [],
+        reviewCount: 0,
+        rating: null
+      });
+      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
+    }
+
+    // Replace the old JPG image set in browsers with previously saved products.
+    const jpgProduct = state.products.find(product => product.id === 'vnt-jpg-fragrance');
+    if (jpgProduct) {
+      Object.assign(jpgProduct, {
+        name: 'Jean Paul Gaultier',
+        brand: 'Jean Paul Gaultier',
+        image: REAL_PHOTOS.jpgLeMaleLeParfum,
+        gallery: [REAL_PHOTOS.jpgLeMaleLeParfum, REAL_PHOTOS.jpgLeMaleElixir, REAL_PHOTOS.jpgLeBeau],
+        colors: ['Le Male Le Parfum', 'Le Male Elixir', 'Le Beau Le Parfum'],
+        variantImages: {
+          'Le Male Le Parfum': REAL_PHOTOS.jpgLeMaleLeParfum,
+          'Le Male Elixir': REAL_PHOTOS.jpgLeMaleElixir,
+          'Le Beau Le Parfum': REAL_PHOTOS.jpgLeBeau
+        },
+        description: 'Choose from Le Male Le Parfum, Le Male Elixir, or Le Beau Le Parfum. Select a fragrance to preview its matching bottle photo.',
         reviews: [],
         reviewCount: 0,
         rating: null
@@ -1729,7 +1751,7 @@
                 <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/50 to-transparent"></div>
                 <div class="relative z-10">
                   <span class="text-[10px] font-bold uppercase tracking-widest text-sky-300">SCENTS • $50 – $110</span>
-                  <h3 class="font-display font-bold text-xl text-white mt-1">JPG Fragrance Trio</h3>
+                  <h3 class="font-display font-bold text-xl text-white mt-1">Jean Paul Gaultier</h3>
                   <p class="text-xs text-slate-300 mt-1">50mL, 100mL & 200mL bottles ready to ship.</p>
                 </div>
               </div>
