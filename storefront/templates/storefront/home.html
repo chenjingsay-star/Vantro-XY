@@ -488,6 +488,9 @@
       sp5derHoodieBlue: '{% static "storefront/images/sp5der-hoodie-blue.webp" %}',
       sp5derHoodieRed: '{% static "storefront/images/sp5der-hoodie-red.webp" %}',
       sp5derHoodieGrey: '{% static "storefront/images/sp5der-hoodie-grey.webp" %}',
+      cherryBlossomTeeBlack: '{% static "storefront/images/japanese-cherry-blossom-tee-black.webp" %}',
+      cherryBlossomTeeBeige: '{% static "storefront/images/japanese-cherry-blossom-tee-beige.jpg" %}',
+      cherryBlossomTeeWhite: '{% static "storefront/images/japanese-cherry-blossom-tee-white.jpg" %}',
       af1White: '{% static "storefront/images/air-force-1.jpg" %}',
       af1Flax: '{% static "storefront/images/air-force-1.jpg" %}',
       af1Unsplash: '{% static "storefront/images/air-force-1.jpg" %}',
@@ -577,6 +580,15 @@
         image: REAL_PHOTOS.sp5derHoodie
       },
       {
+        productId: 'vnt-cherry-blossom-tee',
+        badge: 'APPAREL',
+        title: 'Japanese Elemental Cherry Blossom Tree T-Shirt with Rounded Neck Collar',
+        priceLabel: '$55.00 AUD',
+        subtitle: 'Rounded crew neck · Black, Beige & White',
+        category: 'CLOTHING',
+        image: REAL_PHOTOS.cherryBlossomTeeBlack
+      },
+      {
         productId: 'vnt-jpg-fragrance',
         badge: 'FRAGRANCES',
         title: 'Jean Paul Gaultier',
@@ -623,6 +635,7 @@
       'vnt-moncler-beanie': { label: 'Mytheresa product reference', url: 'https://www.mytheresa.com/au/en/women/moncler-logo-virgin-wool-beanie-white-p01200753' },
       'vnt-essentials-hoodie': { label: 'Fear of God product reference', url: 'https://fearofgod.com/products/essentials-classic-hoodie-192ho256862f-smoke-grey' },
       'vnt-sp5der-hoodie': { label: 'Photo reference', url: 'https://sp5der-official.com/collections/hoodies' },
+      'vnt-cherry-blossom-tee': { label: 'Provided product photos', url: REAL_PHOTOS.cherryBlossomTeeBlack },
       'vnt-air-force-1': { label: 'Nike product reference', url: 'https://www.nike.com/gb/t/air-force-1-07-mens-shoes-n8juM1H2/CW2288-111' },
       'vnt-comfort-slides': { label: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:2023_Klapki_Adidas_Yeezy_Slide_(2).jpg' }
     };
@@ -894,6 +907,40 @@
         ]
       },
       {
+        id: 'vnt-cherry-blossom-tee',
+        name: 'Japanese Elemental Cherry Blossom Tree T-Shirt with Rounded Neck Collar',
+        brand: 'VANTRO STREETWEAR',
+        category: 'CLOTHING',
+        price: 55.00,
+        stock: 24,
+        featured: true,
+        bestSeller: false,
+        isNew: true,
+        rating: null,
+        reviewCount: 0,
+        image: REAL_PHOTOS.cherryBlossomTeeBlack,
+        gallery: [
+          REAL_PHOTOS.cherryBlossomTeeBlack,
+          REAL_PHOTOS.cherryBlossomTeeBeige,
+          REAL_PHOTOS.cherryBlossomTeeWhite
+        ],
+        colors: ['Black', 'Beige', 'White'],
+        variantImages: {
+          Black: REAL_PHOTOS.cherryBlossomTeeBlack,
+          Beige: REAL_PHOTOS.cherryBlossomTeeBeige,
+          White: REAL_PHOTOS.cherryBlossomTeeWhite
+        },
+        sizes: ['S', 'M', 'L', 'XL'],
+        description: 'Japanese-inspired cherry blossom tree graphic T-shirt with a rounded crew neck collar. Choose Black, Beige, or White to preview the matching photo.',
+        specs: {
+          'Design': 'Japanese-inspired cherry blossom tree graphic',
+          'Neckline': 'Rounded crew neck collar',
+          'Colour options': 'Black, Beige, White',
+          'Sleeves': 'Short sleeve'
+        },
+        reviews: []
+      },
+      {
         id: 'vnt-air-force-1',
         name: "Air Force 1 '07 Low — All Colour Variants",
         brand: 'Nike Sportswear',
@@ -1088,6 +1135,13 @@
         reviewCount: 0,
         rating: null
       });
+      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
+    }
+
+    // Add this new clothing item to catalogs already saved in visitors' browsers.
+    const cherryBlossomTee = DEFAULT_PRODUCTS.find(product => product.id === 'vnt-cherry-blossom-tee');
+    if (cherryBlossomTee && !state.products.some(product => product.id === cherryBlossomTee.id)) {
+      state.products.push(JSON.parse(JSON.stringify(cherryBlossomTee)));
       localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
     }
 
