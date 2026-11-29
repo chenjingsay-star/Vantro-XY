@@ -1,0 +1,3244 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VANTRO — Curated Finds | Demo Storefront</title>
+  <meta name="description" content="VANTRO sample storefront. Explore a responsive product catalog, wishlist, cart, and demo checkout. No real sales or payments." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="theme-color" content="#08090c" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#050507',
+            charcoal: '#0d0e12',
+            slateDark: '#16181f',
+            metallic: '#94a3b8',
+            silver: '#e2e8f0',
+          },
+          boxShadow: {
+            'cosmic': '0 0 40px -10px rgba(148, 163, 184, 0.18)',
+            'glow': '0 0 25px rgba(226, 232, 240, 0.12)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { color-scheme: dark; }
+    :focus-visible { outline: 2px solid #e2e8f0; outline-offset: 3px; }
+    img { color: transparent; }
+    .demo-ribbon { background: #f3f4f6; color: #111827; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+    :root {
+      --bg-obsidian: #050507;
+      --bg-charcoal: #0d0e12;
+      --bg-panel: #16181f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #050507;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Custom Sleek Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050507;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #272a35;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    /* Glassmorphism & Metallic Borders */
+    .glass-nav {
+      background: rgba(5, 5, 7, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(22, 24, 31, 0.72), rgba(13, 14, 18, 0.88));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(226, 232, 240, 0.25);
+      box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.85), 0 0 24px rgba(148, 163, 184, 0.08);
+      transform: translateY(-3px);
+    }
+
+    .metallic-text {
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 45%, #64748b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .silver-btn {
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+      color: #050507;
+      transition: all 0.25s ease;
+    }
+    .silver-btn:hover {
+      background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .outline-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      transition: all 0.25s ease;
+    }
+    .outline-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Cosmic Nebula Backdrop Glow */
+    .nebula-glow {
+      background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.08) 0%, rgba(148, 163, 184, 0.05) 32%, rgba(5, 5, 7, 0) 70%);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-view {
+      animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    .chrome-border {
+      position: relative;
+      background: linear-gradient(145deg, rgba(22, 24, 31, 0.85), rgba(8, 9, 13, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    /* Hide scrollbar for horizontal nav on small screens */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-white selection:text-obsidian">
+  <div class="demo-ribbon px-4 py-2 text-center text-xs font-semibold tracking-wide" role="status">DEMO STOREFRONT · Sample listings and prices · Checkout does not take payment or fulfil orders</div>
+
+  <!-- TOP LIVE RESELLER TICKER BAR -->
+  <div class="bg-[#08090d] border-b border-white/10 text-[11px] tracking-[0.16em] uppercase text-slate-300 py-2 overflow-hidden relative z-50">
+    <div class="animate-marquee items-center gap-8">
+      <div class="flex items-center gap-8 shrink-0">
+        <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> SAMPLE STORE · NO FULFILMENT</span>
+        <span class="text-white/20">//</span>
+        <span>AIR FORCE 1 '07 · WHITE/WHITE — <strong class="text-white">$80 AUD</strong></span>
+        <span class="text-white/20">//</span>
+        <span>DEMO SHIPPING ESTIMATE OVER <strong class="text-white">$200 AUD</strong></span>
+        <span class="text-white/20">//</span>
+        <span>USE CODE <button onclick="copyCode('VANTRO10')" class="text-sky-300 font-bold underline cursor-pointer">VANTRO10</button> FOR 10% OFF VAULT ACCESS</span>
+        <span class="text-white/20">//</span>
+        <span>MULTI-POINT QUALITY INSPECTED BEFORE DISPATCH</span>
+        <span class="text-white/20">//</span>
+      </div>
+      <div class="flex items-center gap-8 shrink-0" aria-hidden="true">
+        <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> SAMPLE STORE · NO FULFILMENT</span>
+        <span class="text-white/20">//</span>
+        <span>AIR FORCE 1 '07 · WHITE/WHITE — <strong class="text-white">$80 AUD</strong></span>
+        <span class="text-white/20">//</span>
+        <span>DEMO SHIPPING ESTIMATE OVER <strong class="text-white">$200 AUD</strong></span>
+        <span class="text-white/20">//</span>
+        <span>USE CODE <button onclick="copyCode('VANTRO10')" class="text-sky-300 font-bold underline cursor-pointer">VANTRO10</button> FOR 10% OFF VAULT ACCESS</span>
+        <span class="text-white/20">//</span>
+        <span>MULTI-POINT QUALITY INSPECTED BEFORE DISPATCH</span>
+        <span class="text-white/20">//</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY NAVIGATION HEADER -->
+  <header class="glass-nav sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Row: Mobile Menu, Search, Brand Wordmark, Actions -->
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+        <!-- Left: Mobile Hamburger + Desktop Search -->
+        <div class="flex items-center gap-3 flex-1">
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open Navigation" class="lg:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 border border-white/10">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+
+          <!-- Search Input (Desktop) -->
+          <div class="relative hidden md:block w-full max-w-xs">
+            <input
+              type="text"
+              id="desktop-search-input"
+              oninput="handleSearchInput(this.value)"
+              placeholder="Search products, brands, gadgets..."
+              class="w-full bg-white/[0.04] border border-white/10 focus:border-white/35 rounded-xl py-2 pl-9 pr-4 text-xs text-white placeholder-slate-500 focus:outline-none transition"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Center: Large Futuristic VANTRO Logo -->
+        <div class="flex-shrink-0 text-center">
+          <a href="#home" onclick="navigateTo('home'); return false;" class="group inline-flex items-center gap-2.5">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-white via-slate-300 to-slate-600 p-[1px] shadow-glow">
+              <div class="w-full h-full bg-obsidian rounded-[11px] flex items-center justify-center">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white transform group-hover:scale-110 transition duration-300" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 5L12 20L20 5H16.2L12 13.2L7.8 5H4Z" fill="currentColor"/>
+                  <circle cx="12" cy="4" r="1.3" fill="#38bdf8"/>
+                </svg>
+              </div>
+            </div>
+            <span class="font-display font-bold text-2xl sm:text-3xl tracking-[0.24em] metallic-text">VANTRO</span>
+          </a>
+        </div>
+
+        <!-- Right: Admin Portal, Wishlist, Cart -->
+        <div class="flex items-center justify-end gap-2 sm:gap-3 flex-1">
+          <button
+            onclick="navigateTo('admin')"
+            title="Admin & Inventory Dashboard"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-medium tracking-wider uppercase bg-white/[0.04] hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Admin
+          </button>
+
+          <!-- Wishlist Button -->
+          <button
+            onclick="toggleWishlistDrawer(true)"
+            aria-label="Wishlist"
+            class="relative p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/10 border border-white/10 text-slate-200 hover:text-white transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+            </svg>
+            <span id="wishlist-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-sky-400 text-obsidian text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Cart Button -->
+          <button
+            onclick="navigateTo('cart')"
+            aria-label="Shopping Cart"
+            class="relative inline-flex items-center gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.13] border border-white/15 text-white transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+            <span class="hidden sm:inline text-xs font-medium tracking-wide">CART</span>
+            <span id="cart-badge" class="min-w-[20px] h-[20px] px-1.5 rounded-full bg-white text-obsidian text-[11px] font-bold flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Primary Desktop Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center justify-center gap-7 py-2.5 border-t border-white/[0.06] text-xs font-medium tracking-[0.14em] text-slate-300">
+        <a href="#home" onclick="navigateTo('home'); return false;" data-nav="home" class="nav-link hover:text-white transition py-1">HOME</a>
+        <a href="#shop" onclick="navigateTo('shop'); return false;" data-nav="shop" class="nav-link hover:text-white transition py-1">SHOP ALL</a>
+        <a href="#category/CLOTHING" onclick="navigateTo('category', 'CLOTHING'); return false;" data-nav="CLOTHING" class="nav-link hover:text-white transition py-1">CLOTHING</a>
+        <a href="#category/SNEAKERS" onclick="navigateTo('category', 'SNEAKERS'); return false;" data-nav="SNEAKERS" class="nav-link hover:text-white transition py-1">SNEAKERS</a>
+        <a href="#category/FRAGRANCES" onclick="navigateTo('category', 'FRAGRANCES'); return false;" data-nav="FRAGRANCES" class="nav-link hover:text-white transition py-1">FRAGRANCES</a>
+        <a href="#category/TECHNOLOGY" onclick="navigateTo('category', 'TECHNOLOGY'); return false;" data-nav="TECHNOLOGY" class="nav-link hover:text-white transition py-1">TECHNOLOGY</a>
+        <a href="#category/ACCESSORIES" onclick="navigateTo('category', 'ACCESSORIES'); return false;" data-nav="ACCESSORIES" class="nav-link hover:text-white transition py-1">ACCESSORIES</a>
+        <a href="#category/TRENDING" onclick="navigateTo('category', 'TRENDING'); return false;" data-nav="TRENDING" class="nav-link hover:text-white transition py-1 flex items-center gap-1.5">
+          <span>TRENDING</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+        </a>
+        <a href="#cart" onclick="navigateTo('cart'); return false;" data-nav="cart" class="nav-link hover:text-white transition py-1">CART</a>
+      </nav>
+    </div>
+
+    <!-- Mobile Search & Drawer Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#0a0b0f] border-t border-white/10 px-4 pt-3 pb-6 space-y-4">
+      <div class="relative">
+        <input
+          type="text"
+          id="mobile-search-input"
+          oninput="handleSearchInput(this.value)"
+          placeholder="Search VANTRO catalog..."
+          class="w-full bg-white/[0.05] border border-white/10 rounded-xl py-2.5 pl-9 pr-4 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-white/30"
+        />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+        </svg>
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-xs font-medium tracking-wider">
+        <button onclick="navigateTo('home'); toggleMobileMenu(false)" class="text-left px-3 py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/10 text-slate-200">HOME</button>
+        <button onclick="navigateTo('shop'); toggleMobileMenu(false)" class="text-left px-3 py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/10 text-slate-200">SHOP ALL</button>
+        <button onclick="navigateTo('category', 'CLOTHING'); toggleMobileMenu(false)" class="text-left px-3 py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/10 text-slate-200">CLOTHING</button>
+        <button onclick="navigateTo('category', 'SNEAKERS'); toggleMobileMenu(false)" class="text-left px-3 py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/10 text-slate-200">SNEAKERS</button>
+        <button onclick="navigateTo('category', 'FRAGRANCES'); toggleMobileMenu(false)" class="text-left px-3 py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/10 text-slate-200">FRAGRANCES</button>
+        <button onclick="navigateTo('category', 'TECHNOLOGY'); toggleMobileMenu(false)" class="text-left px-3 py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/10 text-slate-200">TECHNOLOGY</button>
+        <button onclick="navigateTo('category', 'ACCESSORIES'); toggleMobileMenu(false)" class="text-left px-3 py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/10 text-slate-200">ACCESSORIES</button>
+        <button onclick="navigateTo('category', 'TRENDING'); toggleMobileMenu(false)" class="text-left px-3 py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/10 text-slate-200">TRENDING</button>
+        <button onclick="navigateTo('category', 'LIFESTYLE'); toggleMobileMenu(false)" class="text-left px-3 py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/10 text-slate-200">LIFESTYLE</button>
+        <button onclick="navigateTo('cart'); toggleMobileMenu(false)" class="text-left px-3 py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/10 text-slate-200">CART</button>
+      </div>
+      <div class="pt-2 border-t border-white/10">
+        <button onclick="navigateTo('admin'); toggleMobileMenu(false)" class="w-full py-2.5 px-4 rounded-xl bg-white/10 text-white text-xs font-semibold tracking-wider uppercase flex items-center justify-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          Open Admin & Inventory Portal
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN DYNAMIC SPA VIEWPORT -->
+  <main id="app-main" class="flex-1 w-full">
+    <!-- Rendered dynamically by JS router -->
+  </main>
+
+  <!-- LUXURY FOOTER -->
+  <footer class="bg-[#07080b] border-t border-white/10 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+        <!-- Brand Column -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="font-display font-bold text-2xl tracking-[0.24em] metallic-text">VANTRO</span>
+            <span class="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-400">Australia</span>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed max-w-md">
+            A polished sample storefront for exploring the catalog, wishlist, cart, and demo checkout.
+          </p>
+          <p class="text-xs text-slate-500">
+            <strong class="text-slate-200">Demo only.</strong> Products, availability, prices, reviews, shipping, and checkout are illustrative and are not offers for sale. Brand names and product photographs identify their respective products; VANTRO is not affiliated with those brands.
+          </p>
+          <!-- Newsletter -->
+          <form onsubmit="handleNewsletter(event)" class="pt-2 flex gap-2 max-w-md">
+            <input type="email" required placeholder="Email signup is disabled in this demo" class="flex-1 bg-white/[0.04] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-white/30" />
+            <button type="submit" disabled class="silver-btn px-4 py-2.5 rounded-xl text-xs font-semibold tracking-wider uppercase opacity-50 cursor-not-allowed">Demo</button>
+          </form>
+        </div>
+
+        <!-- Categories -->
+        <div>
+          <h4 class="font-display text-xs font-semibold uppercase tracking-[0.18em] text-white mb-4">Collections</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><button onclick="navigateTo('category', 'CLOTHING')" class="hover:text-white transition">Clothing</button></li>
+            <li><button onclick="navigateTo('category', 'SNEAKERS')" class="hover:text-white transition">Sneakers</button></li>
+            <li><button onclick="navigateTo('category', 'FRAGRANCES')" class="hover:text-white transition">Fragrances</button></li>
+            <li><button onclick="navigateTo('category', 'TECHNOLOGY')" class="hover:text-white transition">Technology</button></li>
+            <li><button onclick="navigateTo('category', 'ACCESSORIES')" class="hover:text-white transition">Accessories</button></li>
+            <li><button onclick="navigateTo('category', 'TRENDING')" class="hover:text-white transition">Trending</button></li>
+            <li><button onclick="navigateTo('category', 'LIFESTYLE')" class="hover:text-white transition">Lifestyle</button></li>
+          </ul>
+        </div>
+
+        <!-- Client Care -->
+        <div>
+          <h4 class="font-display text-xs font-semibold uppercase tracking-[0.18em] text-white mb-4">Client Services</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><button onclick="openInfoModal('about')" class="hover:text-white transition">About VANTRO</button></li>
+            <li><button onclick="openInfoModal('shipping')" class="hover:text-white transition">Australian Shipping</button></li>
+            <li><button onclick="openInfoModal('returns')" class="hover:text-white transition">Returns & Authenticity</button></li>
+            <li><button onclick="openInfoModal('faq')" class="hover:text-white transition">FAQs</button></li>
+            <li><button onclick="openInfoModal('privacy')" class="hover:text-white transition">Privacy Policy</button></li>
+            <li><button onclick="navigateTo('admin')" class="text-sky-400 hover:text-sky-300 transition">Merchant Admin Portal</button></li>
+          </ul>
+        </div>
+
+        <!-- Australian Contact -->
+        <div>
+          <h4 class="font-display text-xs font-semibold uppercase tracking-[0.18em] text-white mb-4">Storefront status</h4>
+          <p class="text-sm text-slate-400">Sample site only. There is no customer service desk or fulfilment team.</p>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-white/[0.07] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 VANTRO demo storefront. No legal entity or sales service is represented here.</p>
+        <div class="flex items-center gap-2 flex-wrap justify-center">
+          <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-slate-300 font-medium">DEMO · NO PAYMENT METHODS CONNECTED</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WISHLIST SLIDE-OVER DRAWER -->
+  <div id="wishlist-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleWishlistDrawer(false)" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#0d0e12] border-l border-white/10 p-6 flex flex-col justify-between shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+          <div>
+            <h3 class="font-display text-lg font-semibold text-white tracking-wide">SAVED VAULT</h3>
+            <p class="text-xs text-slate-400">Your curated VANTRO wishlist items</p>
+          </div>
+          <button onclick="toggleWishlistDrawer(false)" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div id="wishlist-items-container" class="mt-4 space-y-3 max-h-[70vh] overflow-y-auto pr-1"></div>
+      </div>
+      <div class="pt-4 border-t border-white/10">
+        <button onclick="toggleWishlistDrawer(false); navigateTo('shop')" class="w-full outline-btn py-3 rounded-xl text-xs font-semibold uppercase tracking-wider">Explore Full Catalog</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLIENT SERVICES / INFO MODAL -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeInfoModal()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-xl glass-card rounded-2xl p-6 sm:p-8 z-10 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <h3 id="info-modal-title" class="font-display text-xl font-bold text-white"></h3>
+        <button onclick="closeInfoModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="info-modal-body" class="mt-4 text-sm text-slate-300 space-y-3 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- APPLICATION LOGIC -->
+  <script>
+    // =========================================================================
+    // 1. INITIAL PRODUCT CATALOG & CATEGORIES (REAL-WORLD ITEM PHOTOGRAPHY)
+    // =========================================================================
+    const REAL_PHOTOS = {
+      beatsFitPro: '{% static "storefront/images/beats-fit-pro.jpg" %}',
+      beatsFitProCase: '{% static "storefront/images/beats-fit-pro.jpg" %}',
+      beatsFitProEar: '{% static "storefront/images/beats-fit-pro.jpg" %}',
+      pradaGlasses: '{% static "storefront/images/prada-symbole.jpg" %}',
+      pradaGlassesAlt: '{% static "storefront/images/prada-symbole.jpg" %}',
+      jpgUltraMale: '{% static "storefront/images/jpg-ultra-male.webp" %}',
+      jpgLeBeau: '{% static "storefront/images/jpg-ultra-male.webp" %}',
+      jpgLeMaleLeParfum: '{% static "storefront/images/jpg-ultra-male.webp" %}',
+      jpgLeMaleElixir: '{% static "storefront/images/jpg-ultra-male.webp" %}',
+      jpgLeMaleNoir: '{% static "storefront/images/jpg-ultra-male.webp" %}',
+      jpgClassique: '{% static "storefront/images/jpg-ultra-male.webp" %}',
+      valentinoBottle: '{% static "storefront/images/valentino-coral-fantasy.jpg" %}',
+      oneMillionBottle: '{% static "storefront/images/rabanne-1-million.jpg" %}',
+      monclerPiece: '{% static "storefront/images/moncler-beanie.jpg" %}',
+      monclerCrest: '{% static "storefront/images/moncler-beanie.jpg" %}',
+      essentialsFog: '{% static "storefront/images/essentials-hoodie.jpg" %}',
+      essentialsAlt: '{% static "storefront/images/essentials-hoodie.jpg" %}',
+      sp5derHoodie: '{% static "storefront/images/sp5der-hoodie.jpg" %}',
+      af1White: '{% static "storefront/images/air-force-1.jpg" %}',
+      af1Flax: '{% static "storefront/images/air-force-1.jpg" %}',
+      af1Unsplash: '{% static "storefront/images/air-force-1.jpg" %}',
+      slidesReal: '{% static "storefront/images/yeezy-slide.png" %}'
+    };
+
+    const CATEGORIES = [
+      {
+        id: 'CLOTHING',
+        title: 'CLOTHING',
+        subtitle: 'Essentials ($135) & SP5DER ($160) heavyweight hoodies.',
+        image: REAL_PHOTOS.essentialsFog
+      },
+      {
+        id: 'SNEAKERS',
+        title: 'SNEAKERS',
+        subtitle: 'Air Force 1 colourways & Cloud Slides ($80 AUD).',
+        image: REAL_PHOTOS.af1White
+      },
+      {
+        id: 'FRAGRANCES',
+        title: 'FRAGRANCES',
+        subtitle: 'JPG ($110), Valentino ($80) & 1 Million ($50–$85).',
+        image: REAL_PHOTOS.jpgUltraMale
+      },
+      {
+        id: 'TECHNOLOGY',
+        title: 'TECHNOLOGY',
+        subtitle: 'Beats Fit Pro wireless earphones ($150 AUD).',
+        image: REAL_PHOTOS.beatsFitPro
+      },
+      {
+        id: 'ACCESSORIES',
+        title: 'ACCESSORIES',
+        subtitle: 'Prada sunglasses ($110) & Moncler beanies ($259.99).',
+        image: REAL_PHOTOS.pradaGlasses
+      },
+      {
+        id: 'TRENDING',
+        title: 'TRENDING',
+        subtitle: "Australia's most wanted drops in one vault.",
+        image: REAL_PHOTOS.oneMillionBottle
+      },
+      {
+        id: 'LIFESTYLE',
+        title: 'LIFESTYLE',
+        subtitle: 'Daily rotation footwear, scents & audio.',
+        image: REAL_PHOTOS.slidesReal
+      }
+    ];
+
+    const PRODUCT_TYPE_GALLERY = [
+      {
+        productId: 'vnt-air-force-1',
+        badge: 'SNEAKERS',
+        title: "Air Force 1 '07 Low",
+        priceLabel: '$80.00 AUD',
+        subtitle: 'White/White · product shown in photo',
+        category: 'SNEAKERS',
+        image: REAL_PHOTOS.af1White
+      },
+      {
+        productId: 'vnt-comfort-slides',
+        badge: 'FOOTWEAR',
+        title: 'Yeezy Slide',
+        priceLabel: '$80.00 AUD',
+        subtitle: 'Black, Green, White & Light Brown',
+        category: 'SNEAKERS',
+        image: REAL_PHOTOS.slidesReal
+      },
+      {
+        productId: 'vnt-essentials-hoodie',
+        badge: 'APPAREL',
+        title: 'Essentials Pullover Hoodie',
+        priceLabel: '$135.00 AUD',
+        subtitle: 'Heavyweight Fleece • XS–XL',
+        category: 'CLOTHING',
+        image: REAL_PHOTOS.essentialsFog
+      },
+      {
+        productId: 'vnt-sp5der-hoodie',
+        badge: 'STREETWEAR',
+        title: 'SP5DER Web Hoodie',
+        priceLabel: '$160.00 AUD',
+        subtitle: 'Puff-Print Graphic Fleece • XS–XL',
+        category: 'CLOTHING',
+        image: REAL_PHOTOS.sp5derHoodie
+      },
+      {
+        productId: 'vnt-jpg-fragrance',
+        badge: 'FRAGRANCES',
+        title: 'JPG Fragrance Trio',
+        priceLabel: 'From $50.00 AUD',
+        subtitle: '50mL, 100mL & 200mL Designer Bottles',
+        category: 'FRAGRANCES',
+        image: REAL_PHOTOS.jpgUltraMale
+      },
+      {
+        productId: 'vnt-prada-glasses',
+        badge: 'EYEWEAR',
+        title: 'Prada Symbole Sunglasses',
+        priceLabel: '$110.00 AUD',
+        subtitle: 'Runway Acetate Frames & UV400 Tint',
+        category: 'ACCESSORIES',
+        image: REAL_PHOTOS.pradaGlasses
+      },
+      {
+        productId: 'vnt-moncler-beanie',
+        badge: 'HEADWEAR',
+        title: 'Moncler Virgin Wool Beanie',
+        priceLabel: '$259.99 AUD',
+        subtitle: 'Ribbed Knit with Signature Crest',
+        category: 'ACCESSORIES',
+        image: REAL_PHOTOS.monclerPiece
+      },
+      {
+        productId: 'vnt-beats-kim',
+        badge: 'AUDIO TECH',
+        title: 'Beats Fit Pro',
+        priceLabel: '$150.00 AUD',
+        subtitle: 'Moon, Dune & Earth Wireless Earphones',
+        category: 'TECHNOLOGY',
+        image: REAL_PHOTOS.beatsFitPro
+      }
+    ];
+
+    const PHOTO_SOURCES = {
+      'vnt-beats-kim': { label: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:Beats_Fit_Pro_-_6.jpg' },
+      'vnt-prada-glasses': { label: 'Prada product reference', url: 'https://www.prada.com/gb/en/p/prada-symbole-sunglasses/SPR27Z_E16K_FE08Z_C_054' },
+      'vnt-jpg-fragrance': { label: 'Jean Paul Gaultier fragrance reference', url: 'https://www.jeanpaulgaultier.com/ww/en/fragrances' },
+      'vnt-valentino-cologne': { label: 'Valentino Beauty product reference', url: 'https://www.valentino-beauty.us/' },
+      'vnt-1-million': { label: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:2023_Woda_toaletowa_Paco_Rabanne_1_Million.jpg' },
+      'vnt-moncler-beanie': { label: 'Mytheresa product reference', url: 'https://www.mytheresa.com/au/en/women/moncler-logo-virgin-wool-beanie-white-p01200753' },
+      'vnt-essentials-hoodie': { label: 'Fear of God product reference', url: 'https://fearofgod.com/products/essentials-classic-hoodie-192ho256862f-smoke-grey' },
+      'vnt-sp5der-hoodie': { label: 'Photo reference', url: 'https://sp5der-official.com/collections/hoodies' },
+      'vnt-air-force-1': { label: 'Nike product reference', url: 'https://www.nike.com/gb/t/air-force-1-07-mens-shoes-n8juM1H2/CW2288-111' },
+      'vnt-comfort-slides': { label: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:2023_Klapki_Adidas_Yeezy_Slide_(2).jpg' }
+    };
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'vnt-beats-kim',
+        name: 'Beats Fit Pro Earphones',
+        brand: 'Beats by Dre',
+        category: 'TECHNOLOGY',
+        price: 150.00,
+        stock: 18,
+        featured: true,
+        bestSeller: true,
+        isNew: true,
+        rating: 4.9,
+        reviewCount: 48,
+        image: REAL_PHOTOS.beatsFitPro,
+        gallery: [
+          REAL_PHOTOS.beatsFitPro,
+          REAL_PHOTOS.beatsFitProCase,
+          REAL_PHOTOS.beatsFitProEar
+        ],
+        colors: ['Product shown in photo'],
+        sizes: ['Standard Fit (S/M/L Tips Included)', 'Secure Wingtip Fit'],
+        description: 'Minimalist neutral-toned Beats Fit Pro wireless earphones engineered with flexible secure-fit wingtips, Active Noise Cancellation, Transparency mode, and Spatial Audio.',
+        specs: {
+          'Noise Control': 'Active Noise Cancellation + Transparency',
+          'Battery Life': 'Up to 6 hrs (24 hrs with Pocket Case)',
+          'Chipset': 'Apple H1 Audio Chip (iOS & Android)',
+          'Included': '3 Silicone Ear Tip Sizes (S, M, L) + USB-C Cable'
+        },
+        reviews: [
+          { user: 'Chloe Nguyen (Sydney, NSW)', rating: 5, comment: 'The Dune shade matches everything and they never fall out during runs. Noise cancelling is super clean.' },
+          { user: 'Liam Henderson (Melbourne, VIC)', rating: 5, comment: 'Arrived in 2 days via AusPost Express. Bass hits hard and the case feels really sleek.' },
+          { user: 'Sienna Brooks (Gold Coast, QLD)', rating: 5, comment: 'Best gym earphones I have owned, way more secure than regular buds.' }
+        ]
+      },
+      {
+        id: 'vnt-prada-glasses',
+        name: 'Prada Runway Symbole Sunglasses',
+        brand: 'Prada Eyewear',
+        category: 'ACCESSORIES',
+        price: 110.00,
+        stock: 15,
+        featured: true,
+        bestSeller: true,
+        isNew: true,
+        rating: 4.9,
+        reviewCount: 39,
+        image: REAL_PHOTOS.pradaGlasses,
+        gallery: [
+          REAL_PHOTOS.pradaGlasses,
+          REAL_PHOTOS.pradaGlassesAlt
+        ],
+        colors: ['Black · product shown in reference'],
+        sizes: ['Standard Fit (52mm)', 'Wide Fit (55mm)'],
+        description: 'Bold geometric acetate frames featuring faceted temples, dark UV400 tinted lenses, and iconic plaque detailing.',
+        specs: {
+          'Frame Material': 'High-Density Italian Acetate',
+          'Lens Protection': '100% UVA / UVB Category 3 Tint',
+          'Bridge / Temple': '19mm Bridge / 145mm Temple',
+          'Included': 'Hard Protective Case + Microfibre Cloth'
+        },
+        reviews: [
+          { user: 'Marcus Vance (Brisbane, QLD)', rating: 5, comment: 'Heavyweight frame feel, not flimsy at all. Looks sharp with every outfit.' },
+          { user: 'Zoe Alvarez (Perth, WA)', rating: 5, comment: 'Got the 52mm and the fit on my face is 10/10.' }
+        ]
+      },
+      {
+        id: 'vnt-jpg-fragrance',
+        name: 'Jean Paul Gaultier Fragrance Trio',
+        brand: 'Jean Paul Gaultier',
+        category: 'FRAGRANCES',
+        price: 110.00,
+        stock: 22,
+        featured: true,
+        bestSeller: true,
+        isNew: false,
+        rating: 5.0,
+        reviewCount: 74,
+        image: REAL_PHOTOS.jpgLeBeau,
+        gallery: [REAL_PHOTOS.jpgLeBeau, REAL_PHOTOS.jpgLeMaleLeParfum, REAL_PHOTOS.jpgLeMaleElixir],
+        colors: ['Le Beau Le Parfum', 'Le Male Le Parfum (Black)', 'Le Male Elixir (Gold)'],
+        variantImages: {
+          'Le Beau Le Parfum': REAL_PHOTOS.jpgLeBeau,
+          'Le Male Le Parfum (Black)': REAL_PHOTOS.jpgLeMaleLeParfum,
+          'Le Male Elixir (Gold)': REAL_PHOTOS.jpgLeMaleElixir
+        },
+        sizes: ['75mL', '125mL'],
+        description: 'Choose one of three Jean Paul Gaultier fragrances. Select an option to preview its matching bottle photo. These are sample choices for the demo storefront.',
+        specs: {
+          'Options': 'Le Beau Le Parfum · Le Male Le Parfum · Le Male Elixir',
+          'Photo preview': 'Changes when you choose a fragrance',
+          'Availability': 'Sample demo only',
+          'Checkout': 'No payment or fulfilment'
+        },
+        reviews: [
+          { user: 'Ethan Patel (Adelaide, SA)', rating: 5, comment: 'Le Male Elixir & Ultra Male are absolute compliment beasts. Still smell it on my hoodie the next morning.' },
+          { user: 'Jordan Taylor (Newcastle, NSW)', rating: 5, comment: 'Came sealed in the iconic tin canister, super fast delivery.' },
+          { user: 'Noah Campbell (Canberra, ACT)', rating: 5, comment: 'Fast shipping and great price at $110 AUD.' }
+        ]
+      },
+      {
+        id: 'vnt-valentino-cologne',
+        name: 'Valentino Born in Roma Coral Fantasy',
+        brand: 'Valentino',
+        category: 'FRAGRANCES',
+        price: 80.00,
+        stock: 20,
+        featured: true,
+        bestSeller: true,
+        isNew: true,
+        rating: 4.9,
+        reviewCount: 61,
+        image: REAL_PHOTOS.valentinoBottle,
+        gallery: [
+          REAL_PHOTOS.valentinoBottle
+        ],
+        colors: ['Coral Fantasy · sample option'],
+        sizes: ['100mL Bottle', '50mL Bottle'],
+        description: 'Modern Roman street-luxury colognes housed in signature rockstud bottles. Available in smoky vanilla Uomo Intense, crisp red-apple Coral Fantasy, and spiced gingerbread Yellow Dream.',
+        specs: {
+          'Bottle Design': 'Signature Valentino Rockstud Glass',
+          'Profile': 'Aromatic Woody / Amber / Fresh Spice',
+          'Atomizer': 'Fine-Mist Pressurized Spray',
+          'Occasion': 'All-Season Day & Night Wear'
+        },
+        reviews: [
+          { user: 'Lucas Bennett (Sydney, NSW)', rating: 5, comment: 'Coral Fantasy is easily my top daily scent right now. Fresh, sweet, and super versatile.' },
+          { user: 'Mason Wright (Melbourne, VIC)', rating: 5, comment: 'Uomo Intense for $80 is unbeatable value. Box arrived spotless.' }
+        ]
+      },
+      {
+        id: 'vnt-1-million',
+        name: '1 Million Eau de Toilette & Parfum',
+        brand: 'Paco Rabanne',
+        category: 'FRAGRANCES',
+        price: 50.00,
+        sizePrices: {
+          '50mL': 50.00,
+          '100mL': 74.99,
+          '200mL': 85.00
+        },
+        stock: 26,
+        featured: true,
+        bestSeller: true,
+        isNew: false,
+        rating: 4.9,
+        reviewCount: 89,
+        image: REAL_PHOTOS.oneMillionBottle,
+        gallery: [
+          REAL_PHOTOS.oneMillionBottle
+        ],
+        colors: ['Classic Gold Ingot'],
+        sizes: ['50mL', '100mL', '200mL'],
+        description: 'The iconic gold-bar fragrance blending sparkling blood mandarin, warm cinnamon spice, rose, and rich amber leather. Select 50mL ($50), 100mL ($74.99), or 200mL ($85) below.',
+        specs: {
+          '50mL Option': '$50.00 AUD',
+          '100mL Option': '$74.99 AUD',
+          '200mL Mega Bottle': '$85.00 AUD',
+          'Key Notes': 'Blood Mandarin, Cinnamon, Amber & Leather'
+        },
+        reviews: [
+          { user: 'Ryan O’Connor (Perth, WA)', rating: 5, comment: 'Grabbed the 200mL for $85—massive gold bar bottle that will last me all year.' },
+          { user: 'Tahlia Jenkins (Brisbane, QLD)', rating: 5, comment: 'Bought the 100mL for my partner, smells incredible and arrived in 3 days.' }
+        ]
+      },
+      {
+        id: 'vnt-moncler-beanie',
+        name: 'Moncler Ribbed Virgin Wool Beanie',
+        brand: 'Moncler',
+        category: 'ACCESSORIES',
+        price: 259.99,
+        stock: 9,
+        featured: true,
+        bestSeller: false,
+        isNew: true,
+        rating: 4.9,
+        reviewCount: 27,
+        image: REAL_PHOTOS.monclerPiece,
+        gallery: [
+          REAL_PHOTOS.monclerPiece,
+          REAL_PHOTOS.monclerCrest
+        ],
+        colors: ['Jet Black', 'Heather Grey', 'Midnight Navy', 'Off-White Cream'],
+        sizes: ['One Size (Standard Adult)', 'Snug Fitted'],
+        description: 'Crafted from pure heavyweight ribbed virgin wool with a turned-up cuff and signature woven felt Moncler crest patch on the front.',
+        specs: {
+          'Material': '100% Virgin Brioche-Knit Wool',
+          'Crest': 'Signature Felt Appliqué Patch',
+          'Care': 'Hand Wash Cold / Dry Flat',
+          'Season': 'All-Weather Alpine & Streetwear'
+        },
+        reviews: [
+          { user: 'Declan Shaw (Melbourne, VIC)', rating: 5, comment: 'Super thick knit and sits properly without stretching out. Essential for Melbourne winter.' },
+          { user: 'Isabella Rossi (Sydney, NSW)', rating: 5, comment: 'The Jet Black wool quality is plush and soft, zero itchiness.' }
+        ]
+      },
+      {
+        id: 'vnt-essentials-hoodie',
+        name: 'Fear of God Essentials Pullover Hoodie',
+        brand: 'Essentials',
+        category: 'CLOTHING',
+        price: 135.00,
+        stock: 24,
+        featured: true,
+        bestSeller: true,
+        isNew: false,
+        rating: 4.9,
+        reviewCount: 104,
+        image: REAL_PHOTOS.essentialsFog,
+        gallery: [
+          REAL_PHOTOS.essentialsFog,
+          REAL_PHOTOS.essentialsAlt
+        ],
+        colors: ['Stretch Limo Black', 'Dark Oatmeal', 'Light Oatmeal', 'Sycamore'],
+        sizes: ['XS', 'S', 'M', 'L', 'XL'],
+        description: 'Heavyweight cotton-blend fleece pullover featuring dropped shoulders, rubberized soft-touch back and chest Fear of God Essentials branding, and a double-layered structured hood.',
+        specs: {
+          'Fabric': '80% Cotton / 20% Polyester Heavy Fleece',
+          'Fit': 'Relaxed Boxy Drop-Shoulder Fit',
+          'Details': 'Rubberized Neck Tag + Ribbed Cuffs',
+          'Sizing Tip': 'True to oversized streetwear fit'
+        },
+        reviews: [
+          { user: 'Caleb Dawson (Sydney, NSW)', rating: 5, comment: 'Dark Oatmeal colourway is clean. Heavy fleece holds its shape really well.' },
+          { user: 'Mia Chen (Melbourne, VIC)', rating: 5, comment: 'Ordered size S for a relaxed fit—super cosy and fast delivery.' },
+          { user: 'Kieran Walsh (Hobart, TAS)', rating: 5, comment: 'Best everyday hoodie in my rotation, grabbed Black and Light Oatmeal.' }
+        ]
+      },
+      {
+        id: 'vnt-sp5der-hoodie',
+        name: 'SP5DER Worldwide Web Pullover Hoodie',
+        brand: 'SP5DER',
+        category: 'CLOTHING',
+        price: 160.00,
+        stock: 14,
+        featured: true,
+        bestSeller: true,
+        isNew: true,
+        rating: 4.9,
+        reviewCount: 53,
+        image: REAL_PHOTOS.sp5derHoodie,
+        gallery: [
+          REAL_PHOTOS.sp5derHoodie
+        ],
+        colors: ['P*NK Black', 'Acai Purple', 'Slate Grey', 'Sky Blue'],
+        sizes: ['XS', 'S', 'M', 'L', 'XL'],
+        description: 'Statement heavyweight street hoodie showcasing high-density puff-print web graphics, rhinestone star accents, and vintage washed cotton fleece.',
+        specs: {
+          'Graphic Finish': 'Raised High-Density Puff Print',
+          'Material': '100% Heavyweight Cotton Fleece',
+          'Pocket': 'Front Kangaroo Pouch Pocket',
+          'Fit': 'Boxy Streetwear Silhouette'
+        },
+        reviews: [
+          { user: 'Jayden Brooks (Brisbane, QLD)', rating: 5, comment: 'The puff print texture on the P*NK Black hoodie goes crazy in person.' },
+          { user: 'Aiden Foster (Adelaide, SA)', rating: 5, comment: 'Got size L and the fit is spot on. Super thick material.' }
+        ]
+      },
+      {
+        id: 'vnt-air-force-1',
+        name: "Air Force 1 '07 Low — All Colour Variants",
+        brand: 'Nike Sportswear',
+        category: 'SNEAKERS',
+        price: 80.00,
+        stock: 35,
+        featured: true,
+        bestSeller: true,
+        isNew: false,
+        rating: 5.0,
+        reviewCount: 142,
+        image: REAL_PHOTOS.af1White,
+        gallery: [
+          REAL_PHOTOS.af1White,
+          REAL_PHOTOS.af1Flax,
+          REAL_PHOTOS.af1Unsplash
+        ],
+        colors: [
+          'Triple White',
+          'Triple Black',
+          'White / University Red',
+          'White / Royal Blue',
+          'Flax Wheat',
+          'Wolf Grey',
+          'White / Pine Green',
+          'Panda White / Black'
+        ],
+        sizes: ['US 7', 'US 8', 'US 8.5', 'US 9', 'US 9.5', 'US 10', 'US 10.5', 'US 11', 'US 12'],
+        description: "The timeless low-top court icon featuring crisp stitched leather overlays, perforated toe box, Air-Sole cushioning, and pivot-circle rubber outsole—stocked in every popular colourway for $80 AUD.",
+        specs: {
+          'Upper': 'Crisp Stitched Leather',
+          'Cushioning': 'Encapsulated Air-Sole Midsole',
+          'Outsole': 'Non-Marking Pivot-Circle Rubber',
+          'Colours Available': '8 Classic & Trending Variants'
+        },
+        reviews: [
+          { user: 'Dylan Mercer (Sydney, NSW)', rating: 5, comment: 'Hard to beat fresh Triple White AF1s for $80. Ordered US 10 and they fit true to size.' },
+          { user: 'Harper Singh (Melbourne, VIC)', rating: 5, comment: 'Grabbed the Flax Wheat and Triple Black pairs—both arrived double-boxed in 2 days.' },
+          { user: 'Tyler Reid (Gold Coast, QLD)', rating: 5, comment: 'Crisp leather and clean stitching on the Panda colourway.' }
+        ]
+      },
+      {
+        id: 'vnt-comfort-slides',
+        name: 'VANTRO Cloud Sculpted Comfort Slides',
+        brand: 'VANTRO Footwear',
+        category: 'SNEAKERS',
+        price: 80.00,
+        stock: 40,
+        featured: true,
+        bestSeller: true,
+        isNew: true,
+        rating: 4.8,
+        reviewCount: 67,
+        image: REAL_PHOTOS.slidesReal,
+        gallery: [
+          REAL_PHOTOS.slidesReal
+        ],
+        colors: ['Black', 'Green', 'White', 'Light Brown'],
+        sizes: ['US 6', 'US 7', 'US 8', 'US 9', 'US 10', 'US 11', 'US 12'],
+        description: 'One-piece injected EVA foam slides with a contoured ergonomic footbed, plush underfoot rebound, and deep-grooved anti-slip traction outsole in 4 signature earthy and monochrome tones.',
+        specs: {
+          'Construction': 'Single-Piece High-Rebound EVA Foam',
+          'Colours': 'Black, Green, White, Light Brown',
+          'Waterproof': '100% Water-Resistant & Easy Clean',
+          'Sizing Tip': 'If between sizes, size up for relaxed fit'
+        },
+        reviews: [
+          { user: 'Cooper Ellis (Perth, WA)', rating: 5, comment: 'Light Brown and Black slides are ridiculously comfortable. Wear them every single day.' },
+          { user: 'Ruby Gallagher (Byron Bay, NSW)', rating: 5, comment: 'The Sage/Earth Green colour looks so clean in person. Worth every cent.' }
+        ]
+      }
+    ];
+
+    const DEFAULT_DISCOUNTS = [
+      { code: 'VANTRO10', type: 'percent', value: 10, active: true, label: '10% Off Storewide' },
+      { code: 'WELCOME20', type: 'fixed', value: 20, active: true, label: '$20 AUD Welcome Credit' }
+    ];
+
+    // =========================================================================
+    // 2. PERSISTENT STATE (LOCALSTORAGE - v5 FOR REAL-WORLD ITEM PHOTOGRAPHY)
+    // =========================================================================
+    DEFAULT_PRODUCTS.forEach(product => { product.reviews = []; product.reviewCount = 0; product.rating = null; });
+
+    const STORAGE_KEYS = {
+      PRODUCTS: 'vantro_products_demo_v7',
+      CART: 'vantro_cart_demo_v7',
+      WISHLIST: 'vantro_wishlist_demo_v7',
+      ORDERS: 'vantro_orders_demo_v7',
+      DISCOUNTS: 'vantro_discounts_demo_v7'
+    };
+
+    function readStoredJSON(key, fallback) {
+      try { const value = localStorage.getItem(key); return value ? JSON.parse(value) : fallback; } catch (error) { return fallback; }
+    }
+
+    let state = {
+      products: readStoredJSON(STORAGE_KEYS.PRODUCTS, DEFAULT_PRODUCTS),
+      cart: readStoredJSON(STORAGE_KEYS.CART, []),
+      wishlist: readStoredJSON(STORAGE_KEYS.WISHLIST, []),
+      orders: readStoredJSON(STORAGE_KEYS.ORDERS, []),
+      discounts: readStoredJSON(STORAGE_KEYS.DISCOUNTS, DEFAULT_DISCOUNTS),
+      route: { page: 'home', param: null },
+      filters: {
+        search: '',
+        category: 'ALL',
+        maxPrice: 500,
+        brand: 'ALL',
+        inStockOnly: false,
+        sort: 'featured'
+      },
+      checkout: {
+        shippingMethod: 'standard',
+        appliedDiscount: null,
+        selectedGateway: 'Simulated demo checkout'
+      },
+      adminTab: 'inventory',
+      editingProductId: null,
+      lastOrder: null
+    };
+
+    function getUnitPrice(product, selectedSize) {
+      if (!product) return 0;
+      if (product.sizePrices && selectedSize && product.sizePrices[selectedSize] !== undefined) {
+        return Number(product.sizePrices[selectedSize]);
+      }
+      return Number(product.price);
+    }
+
+    function getDisplayPriceLabel(product) {
+      if (product.sizePrices) {
+        const vals = Object.values(product.sizePrices);
+        const min = Math.min(...vals);
+        const max = Math.max(...vals);
+        return `${formatAUD(min)} – ${formatAUD(max)}`;
+      }
+      return formatAUD(product.price);
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
+      localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart));
+      localStorage.setItem(STORAGE_KEYS.WISHLIST, JSON.stringify(state.wishlist));
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(state.orders));
+      localStorage.setItem(STORAGE_KEYS.DISCOUNTS, JSON.stringify(state.discounts));
+      updateHeaderBadges();
+    }
+
+    // Initialize storage on first run
+    if (!localStorage.getItem(STORAGE_KEYS.PRODUCTS)) {
+      saveState();
+    }
+
+    // =========================================================================
+    // 3. UTILITIES & NOTIFICATIONS
+    // =========================================================================
+    function formatAUD(amount) {
+      return new Intl.NumberFormat('en-AU', {
+        style: 'currency',
+        currency: 'AUD',
+        minimumFractionDigits: 2
+      }).format(amount);
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const accent = type === 'success' ? 'border-emerald-400/50 text-emerald-200' :
+                     type === 'error' ? 'border-rose-400/50 text-rose-200' :
+                     'border-white/25 text-white';
+      toast.className = `pointer-events-auto glass-card px-4 py-3 rounded-xl border ${accent} shadow-2xl flex items-center gap-3 text-xs font-medium tracking-wide animate-view`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${type === 'success' ? 'bg-emerald-400' : type === 'error' ? 'bg-rose-400' : 'bg-sky-400'}"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function copyCode(code) {
+      const temp = document.createElement('textarea');
+      temp.value = code;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast(`Promo code "${code}" copied to clipboard`, 'success');
+    }
+
+    function updateHeaderBadges() {
+      const totalCartItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const cartBadge = document.getElementById('cart-badge');
+      if (cartBadge) cartBadge.textContent = totalCartItems;
+
+      const wishlistBadge = document.getElementById('wishlist-badge');
+      if (wishlistBadge) {
+        wishlistBadge.textContent = state.wishlist.length;
+        wishlistBadge.classList.toggle('hidden', state.wishlist.length === 0);
+      }
+    }
+
+    // =========================================================================
+    // 4. ROUTER & NAVIGATION
+    // =========================================================================
+    function navigateTo(page, param = null) {
+      state.route = { page, param };
+      if (page === 'category' && param) {
+        state.filters.category = param;
+      } else if (page === 'shop') {
+        state.filters.category = 'ALL';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderApp();
+    }
+
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobile-menu');
+      if (typeof forceState === 'boolean') {
+        menu.classList.toggle('hidden', !forceState);
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    function handleSearchInput(val) {
+      state.filters.search = val;
+      if (state.route.page !== 'shop' && state.route.page !== 'category') {
+        state.route = { page: 'shop', param: null };
+      }
+      renderApp();
+    }
+
+    // =========================================================================
+    // 5. CART & WISHLIST ACTIONS
+    // =========================================================================
+    function addToCart(productId, qty = 1, selectedColor = null, selectedSize = null, redirectCheckout = false) {
+      const product = state.products.find(p => p.id === productId);
+      if (!product) return;
+
+      if (product.stock <= 0) {
+        showToast('This item is currently out of stock.', 'error');
+        return;
+      }
+
+      // Enforce mandatory size selection if product has size options
+      if (product.sizes && product.sizes.length > 0 && !selectedSize) {
+        showToast('Please select your size / volume option first.', 'error');
+        navigateTo('product', productId);
+        return;
+      }
+
+      const color = selectedColor || (product.colors && product.colors[0]) || 'Standard';
+      const size = selectedSize || 'Standard';
+      const unitPrice = getUnitPrice(product, size);
+
+      const existing = state.cart.find(
+        item => item.productId === productId && item.color === color && item.size === size
+      );
+
+      if (existing) {
+        const newQty = Math.min(product.stock, existing.qty + qty);
+        existing.qty = newQty;
+        existing.unitPrice = unitPrice;
+      } else {
+        state.cart.push({
+          key: `${productId}__${color}__${size}`,
+          productId,
+          qty: Math.min(product.stock, qty),
+          color,
+          size,
+          unitPrice
+        });
+      }
+
+      saveState();
+
+      if (redirectCheckout) {
+        navigateTo('checkout');
+      } else {
+        showToast(`Added "${product.name}" (${size}) to your cart`, 'success');
+      }
+    }
+
+    function updateCartQty(key, delta) {
+      const item = state.cart.find(i => i.key === key);
+      if (!item) return;
+      const product = state.products.find(p => p.id === item.productId);
+      const maxStock = product ? product.stock : 99;
+
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.cart = state.cart.filter(i => i.key !== key);
+      } else if (item.qty > maxStock) {
+        item.qty = maxStock;
+        showToast(`Maximum available stock (${maxStock}) reached`, 'info');
+      }
+      saveState();
+      renderApp();
+    }
+
+    function removeFromCart(key) {
+      state.cart = state.cart.filter(i => i.key !== key);
+      saveState();
+      showToast('Item removed from cart', 'info');
+      renderApp();
+    }
+
+    function toggleWishlist(productId, event) {
+      if (event) event.stopPropagation();
+      const exists = state.wishlist.includes(productId);
+      if (exists) {
+        state.wishlist = state.wishlist.filter(id => id !== productId);
+        showToast('Removed from Saved Vault', 'info');
+      } else {
+        state.wishlist.push(productId);
+        showToast('Saved to your VANTRO Wishlist', 'success');
+      }
+      saveState();
+      renderWishlistDrawer();
+      renderApp();
+    }
+
+    function toggleWishlistDrawer(open) {
+      const drawer = document.getElementById('wishlist-drawer');
+      drawer.classList.toggle('hidden', !open);
+      if (open) renderWishlistDrawer();
+    }
+
+    function renderWishlistDrawer() {
+      const container = document.getElementById('wishlist-items-container');
+      if (!container) return;
+      if (state.wishlist.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-14 space-y-3">
+            <p class="text-sm text-slate-400">Your Saved Vault is currently empty.</p>
+            <p class="text-xs text-slate-500">Tap the heart icon on any item to save it for later.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.wishlist.map(id => {
+        const p = state.products.find(prod => prod.id === id);
+        if (!p) return '';
+        return `
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/10">
+            <img src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/200x200/16181f/e2e8f0?text=VANTRO'" class="w-16 h-16 rounded-lg object-cover bg-slateDark" />
+            <div class="flex-1 min-w-0">
+              <p class="text-[10px] uppercase tracking-wider text-slate-400">${p.brand}</p>
+              <h4 class="text-xs font-semibold text-white truncate">${p.name}</h4>
+              <p class="text-xs text-slate-300 font-medium mt-0.5">${formatAUD(p.price)} AUD</p>
+              <div class="flex items-center gap-2 mt-2">
+                <button onclick="addToCart('${p.id}', 1); toggleWishlistDrawer(false)" class="px-2.5 py-1 rounded-lg bg-white text-obsidian text-[11px] font-semibold">Move to Cart</button>
+                <button onclick="toggleWishlist('${p.id}')" class="text-[11px] text-slate-400 hover:text-rose-400">Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getCartTotals() {
+      let subtotal = 0;
+      const detailedItems = state.cart.map(item => {
+        const product = state.products.find(p => p.id === item.productId);
+        if (!product) return null;
+        const unitPrice = item.unitPrice !== undefined ? item.unitPrice : getUnitPrice(product, item.size);
+        const lineTotal = unitPrice * item.qty;
+        subtotal += lineTotal;
+        return { ...item, product, unitPrice, lineTotal };
+      }).filter(Boolean);
+
+      let discountAmount = 0;
+      if (state.checkout.appliedDiscount) {
+        const d = state.checkout.appliedDiscount;
+        if (d.type === 'percent') {
+          discountAmount = subtotal * (d.value / 100);
+        } else {
+          discountAmount = Math.min(subtotal, d.value);
+        }
+      }
+
+      const discountedSubtotal = Math.max(0, subtotal - discountAmount);
+      let shippingCost = 0;
+      if (discountedSubtotal > 0) {
+        if (state.checkout.shippingMethod === 'express') {
+          shippingCost = 22;
+        } else {
+          shippingCost = discountedSubtotal >= 200 ? 0 : 12;
+        }
+      }
+
+      const total = discountedSubtotal + shippingCost;
+      return { detailedItems, subtotal, discountAmount, shippingCost, total };
+    }
+
+    // =========================================================================
+    // 6. REUSABLE PRODUCT CARD COMPONENT
+    // =========================================================================
+    function renderProductCard(product) {
+      const isWishlisted = state.wishlist.includes(product.id);
+      const outOfStock = product.stock <= 0;
+
+      return `
+        <div class="glass-card rounded-2xl overflow-hidden flex flex-col group relative">
+          <!-- Image Container -->
+          <div onclick="navigateTo('product', '${product.id}')" class="relative aspect-[4/4] bg-[#0a0b0f] overflow-hidden cursor-pointer">
+            <img
+              src="${product.image}"
+              alt="${product.name} product photograph"
+              loading="lazy" decoding="async"
+              onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 600 600%27%3E%3Crect width=%27600%27 height=%27600%27 fill=%27%2316181f%27/%3E%3Ctext x=%2750%25%27 y=%2748%25%27 fill=%27%23e2e8f0%27 font-size=%2724%27 text-anchor=%27middle%27 font-family=%27Arial%27%3EPhoto unavailable%3C/text%3E%3Ctext x=%2750%25%27 y=%2755%25%27 fill=%27%2394a3b8%27 font-size=%2714%27 text-anchor=%27middle%27 font-family=%27Arial%27%3ESee product source below%3C/text%3E%3C/svg%3E'"
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500 ease-out ${outOfStock ? 'opacity-45 grayscale' : ''}"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent opacity-60"></div>
+
+            <!-- Top Badges -->
+            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-obsidian/85 backdrop-blur-md border border-white/15 text-[9px] font-semibold tracking-widest uppercase text-slate-300">
+                ${product.category}
+              </span>
+              
+              <span class="px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-[9px] font-semibold uppercase text-slate-200">DEMO</span>
+            </div>
+
+            <!-- Wishlist Button -->
+            <button
+              onclick="toggleWishlist('${product.id}', event)"
+              aria-label="Save to wishlist"
+              class="absolute top-3 right-3 w-8 h-8 rounded-full bg-obsidian/75 backdrop-blur-md border border-white/15 flex items-center justify-center text-slate-300 hover:text-white hover:border-white/40 transition"
+            >
+              <svg class="w-4 h-4 ${isWishlisted ? 'fill-sky-400 text-sky-400' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </button>
+
+            <!-- Select Size Hover Overlay -->
+            ${!outOfStock ? `
+              <div class="absolute bottom-3 inset-x-3 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition duration-300">
+                <button
+                  onclick="event.stopPropagation(); navigateTo('product', '${product.id}')"
+                  class="w-full py-2.5 rounded-xl bg-white/95 hover:bg-white text-obsidian text-xs font-bold tracking-wider uppercase shadow-lg"
+                >
+                  Select Size & Colour
+                </button>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Card Details -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <a href="${(PHOTO_SOURCES[product.id] || {url:'#',label:'Photo reference unavailable'}).url}" target="_blank" rel="noopener noreferrer" class="text-[10px] text-slate-400 underline underline-offset-2 hover:text-white mb-2" onclick="event.stopPropagation()">Photo source: ${(PHOTO_SOURCES[product.id] || {label:'reference unavailable'}).label}</a>
+            <div>
+              <div class="flex items-center justify-between gap-2 text-[11px] text-slate-400 mb-1">
+                <span class="uppercase tracking-wider font-medium">${product.brand}</span>
+                <span class="inline-flex items-center gap-1 text-slate-300">
+                  <svg class="w-3.5 h-3.5 text-amber-300 fill-amber-300" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  ${product.rating ? `${product.rating.toFixed(1)} (${product.reviews ? product.reviews.length : product.reviewCount})` : 'No verified reviews'}
+                </span>
+              </div>
+              <h3 onclick="navigateTo('product', '${product.id}')" class="font-display font-semibold text-sm sm:text-base text-white hover:text-slate-200 cursor-pointer line-clamp-2 leading-snug">
+                ${product.name}
+              </h3>
+              ${product.colors && product.colors.length > 1 ? `
+                <p class="text-[11px] text-slate-400 mt-1">${product.colors.length} Colours Available</p>
+              ` : ''}
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between">
+              <div>
+                <span class="font-display font-bold text-base sm:text-lg text-white">${getDisplayPriceLabel(product)}</span>
+                <span class="text-[10px] text-slate-400 ml-1">AUD</span>
+              </div>
+              <button
+                onclick="navigateTo('product', '${product.id}')"
+                class="text-xs font-medium text-slate-300 hover:text-white inline-flex items-center gap-1 transition"
+              >
+                <span>Choose Size</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. VIEW RENDERERS (HOME, SHOP/CATEGORY, PRODUCT, CART, CHECKOUT, ADMIN)
+    // =========================================================================
+
+    // --- A. HOMEPAGE ---
+    let heroSpotlightIdx = 0;
+    let dropCountdownInterval = null;
+
+    function setHeroSpotlight(idx) {
+      heroSpotlightIdx = idx;
+      renderApp();
+    }
+
+    function startDropCountdown() {
+      const el = document.getElementById('drop-countdown-timer');
+      if (el) el.textContent = 'No deadline · demo only';
+    }
+
+    function renderHomePage() {
+      const heroIds = ['vnt-sp5der-hoodie', 'vnt-air-force-1', 'vnt-jpg-fragrance', 'vnt-beats-kim'];
+      const heroItems = heroIds.map(id => state.products.find(p => p.id === id)).filter(Boolean);
+      const activeHero = heroItems[heroSpotlightIdx % heroItems.length] || state.products[0];
+
+      const featuredProducts = state.products.filter(p => p.featured).slice(0, 8);
+      const bestSellers = state.products.filter(p => p.bestSeller).slice(0, 4);
+      const newArrivals = state.products.filter(p => p.isNew).slice(0, 4);
+      const dropOfWeek = state.products.find(p => p.id === 'vnt-moncler-beanie') || state.products[0];
+
+      const communityFeed = [
+        {
+          user: 'Sample customer',
+          city: 'Melbourne, VIC',
+          item: "Air Force 1 '07 Low — Triple White",
+          productId: 'vnt-air-force-1',
+          quote: '“Sample testimonial removed from live display.”',
+          image: 'https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          user: 'Sample customer',
+          city: 'Sydney, NSW',
+          item: 'Beats Fit Pro — Dune',
+          productId: 'vnt-beats-kim',
+          quote: '“Sample testimonial removed from live display.”',
+          image: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          user: 'Sample customer',
+          city: 'Adelaide, SA',
+          item: 'JPG Le Male Elixir (125mL)',
+          productId: 'vnt-jpg-fragrance',
+          quote: '“Sample testimonial removed from live display.”',
+          image: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          user: 'Sample customer',
+          city: 'Brisbane, QLD',
+          item: 'SP5DER Worldwide Web Hoodie',
+          productId: 'vnt-sp5der-hoodie',
+          quote: '“Sample testimonial removed from live display.”',
+          image: 'https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=700&q=80'
+        }
+      ];
+
+      return `
+        <div class="animate-view">
+          <!-- HIGH-IMPACT RESELLER SPLIT HERO SHOWCASE -->
+          <section class="relative overflow-hidden border-b border-white/10 min-h-[84vh] flex items-center">
+            <!-- Starfield Particle Canvas -->
+            <canvas id="hero-starfield" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+            <!-- Ambient Nebula & Grid Backdrop -->
+            <div class="absolute inset-0 nebula-glow pointer-events-none"></div>
+            <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_60%,transparent_100%)] pointer-events-none"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 z-10 w-full">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Column: Bold Reseller Headline, Metrics & Dual CTAs -->
+                <div class="lg:col-span-7 space-y-7 text-left">
+                  <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/15 text-[11px] font-semibold tracking-[0.2em] uppercase text-slate-200">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span>AUSTRALIA'S PREMIER CURATED VAULT // LIVE DROP</span>
+                  </div>
+
+                  <h1 class="font-display font-bold text-5xl sm:text-7xl xl:text-[5.25rem] tracking-tight metallic-text leading-[0.98]">
+                    THE NEXT STANDARD.
+                  </h1>
+
+                  <p class="text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
+                    Discover the products everyone wants. One destination. Everything trending—from <span class="text-white font-medium">Air Force 1s, SP5DER & Essentials</span> to <span class="text-white font-medium">Prada eyewear, JPG scents, and Beats X Kim</span>.
+                  </p>
+
+                  <!-- Action Buttons -->
+                  <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                    <button onclick="navigateTo('shop')" class="silver-btn px-8 py-4 rounded-xl text-xs font-bold tracking-[0.22em] uppercase shadow-glow">
+                      SHOP THE VAULT →
+                    </button>
+                    <button onclick="navigateTo('category', 'SNEAKERS')" class="outline-btn px-6 py-4 rounded-xl text-xs font-semibold tracking-[0.18em] uppercase">
+                      SNEAKERS & SLIDES ($80)
+                    </button>
+                    <button onclick="navigateTo('category', 'FRAGRANCES')" class="outline-btn px-6 py-4 rounded-xl text-xs font-semibold tracking-[0.18em] uppercase">
+                      SCENTS FROM $50
+                    </button>
+                  </div>
+
+                  <!-- Reseller Live Stats Strip -->
+                  <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
+                    <div>
+                      <p class="font-display font-bold text-xl sm:text-2xl text-white">DEMO</p>
+                      <p class="text-[11px] uppercase tracking-wider text-slate-400">Sample storefront</p>
+                    </div>
+                    <div>
+                      <p class="font-display font-bold text-xl sm:text-2xl text-white">DEMO</p>
+                      <p class="text-[11px] uppercase tracking-wider text-slate-400">Sample Catalog</p>
+                    </div>
+                    <div>
+                      <p class="font-display font-bold text-xl sm:text-2xl text-sky-400">NO REVIEWS</p>
+                      <p class="text-[11px] uppercase tracking-wider text-slate-400">Sample storefront</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Column: Interactive Floating Product Spotlight Stage -->
+                <div class="lg:col-span-5">
+                  <div class="chrome-border rounded-3xl p-5 sm:p-6 animate-float relative">
+                    <!-- Top Stage Header -->
+                    <div class="flex items-center justify-between text-[11px] uppercase tracking-widest text-slate-400 mb-3">
+                      <span class="inline-flex items-center gap-1.5 text-sky-300 font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                        FEATURED VAULT ITEM
+                      </span>
+                      <span class="font-mono text-slate-300">SAMPLE ITEM</span>
+                    </div>
+
+                    <!-- Main Spotlight Image -->
+                    <div onclick="navigateTo('product', '${activeHero.id}')" class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-obsidian cursor-pointer group">
+                      <img
+                        src="${activeHero.image}"
+                        alt="${activeHero.name.replace(/"/g, '&quot;')}"
+                        onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 600 600%27%3E%3Crect width=%27600%27 height=%27600%27 fill=%27%2316181f%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 fill=%27%23e2e8f0%27 font-size=%2724%27 text-anchor=%27middle%27 font-family=%27Arial%27%3EPhoto unavailable%3C/text%3E%3C/svg%3E'"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+                      />
+                      <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent"></div>
+                      <div class="absolute bottom-3.5 inset-x-3.5 flex items-end justify-between gap-2">
+                        <div>
+                          <span class="text-[10px] uppercase tracking-widest text-sky-300 font-bold">${activeHero.brand}</span>
+                          <h2 class="font-display font-bold text-lg sm:text-xl text-white leading-tight">${activeHero.name}</h2>
+                        </div>
+                        <span class="px-3 py-1.5 rounded-xl bg-white text-obsidian font-display font-bold text-sm whitespace-nowrap shadow-lg">
+                          ${getDisplayPriceLabel(activeHero)}
+                        </span>
+                      </div>
+                    </div>
+
+                    <!-- Interactive Hero Drop Switcher Thumbnails -->
+                    <div class="grid grid-cols-4 gap-2.5 mt-4">
+                      ${heroItems.map((item, i) => `
+                        <button
+                          onclick="setHeroSpotlight(${i})"
+                          class="p-1.5 rounded-xl border text-left transition ${i === (heroSpotlightIdx % heroItems.length) ? 'bg-white/15 border-white shadow-glow' : 'bg-obsidian/70 border-white/10 opacity-65 hover:opacity-100'}"
+                        >
+                          <img src="${item.image}" alt="${item.name.replace(/"/g, '&quot;')}" class="w-full aspect-square object-cover rounded-lg mb-1" />
+                          <p class="text-[10px] font-semibold text-white truncate">${item.brand.split(' ')[0]}</p>
+                          <p class="text-[9px] text-slate-400 font-mono">${formatAUD(item.price)}</p>
+                        </button>
+                      `).join('')}
+                    </div>
+
+                    <button
+                      onclick="navigateTo('product', '${activeHero.id}')"
+                      class="mt-4 w-full silver-btn py-3.5 rounded-xl text-xs font-bold tracking-[0.18em] uppercase"
+                    >
+                      SELECT SIZE & BUY NOW →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TRUST PILLARS BAR (FIRST RESELL / STOCKX STYLE) -->
+          <section class="border-b border-white/10 bg-[#08090d]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-sky-400 shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div>
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-white">Product references</h3>
+                  <p class="text-[11px] text-slate-400">Source links shown on product cards</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-sky-400 shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <div>
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-white">Shipping demo</h3>
+                  <p class="text-[11px] text-slate-400">No shipment is arranged</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-sky-400 shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                </div>
+                <div>
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-white">Demo checkout</h3>
+                  <p class="text-[11px] text-slate-400">No payment connection</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-sky-400 shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                </div>
+                <div>
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-white">Demo only</h3>
+                  <p class="text-[11px] text-slate-400">No real purchases</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- EDITORIAL BENTO LOOKBOOK: SHOP BY PRODUCT TYPE -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <p class="text-xs font-semibold tracking-[0.22em] uppercase text-sky-400 mb-2">VISUAL LOOKBOOK // EDITION 01</p>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">SHOP BY PRODUCT TYPE</h2>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 max-w-md">
+                Tap any showcase card to jump straight into our sneakers, slides, heavyweight hoodies, luxury fragrances, eyewear, or tech.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+              <!-- Large Feature Tile: Sneakers & Slides -->
+              <div
+                onclick="navigateTo('category', 'SNEAKERS')"
+                class="md:col-span-6 glass-card rounded-3xl overflow-hidden cursor-pointer group relative h-80 sm:h-96 flex flex-col justify-end p-7"
+              >
+                <img
+                  src="${REAL_PHOTOS.af1White}"
+                  alt="Air Force 1s & Slides"
+                  class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-80"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-transparent"></div>
+                <div class="relative z-10 flex items-end justify-between gap-4">
+                  <div>
+                    <span class="inline-block px-2.5 py-1 rounded-lg bg-white text-obsidian text-[10px] font-bold uppercase tracking-widest mb-2.5">
+                      FOOTWEAR VAULT • $80 AUD
+                    </span>
+                    <h3 class="font-display font-bold text-2xl sm:text-3xl text-white">Air Force 1 '07 & Cloud Slides</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">All 8 AF1 colour variants + Black, Green, White & Light Brown slides.</p>
+                  </div>
+                  <span class="w-10 h-10 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white group-hover:bg-white group-hover:text-obsidian transition shrink-0">↗</span>
+                </div>
+              </div>
+
+              <!-- Large Feature Tile: Streetwear Hoodies -->
+              <div
+                onclick="navigateTo('category', 'CLOTHING')"
+                class="md:col-span-6 glass-card rounded-3xl overflow-hidden cursor-pointer group relative h-80 sm:h-96 flex flex-col justify-end p-7"
+              >
+                <img
+                  src="${REAL_PHOTOS.essentialsFog}"
+                  alt="Streetwear Hoodies"
+                  class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-80"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-transparent"></div>
+                <div class="relative z-10 flex items-end justify-between gap-4">
+                  <div>
+                    <span class="inline-block px-2.5 py-1 rounded-lg bg-sky-400 text-obsidian text-[10px] font-bold uppercase tracking-widest mb-2.5">
+                      HEAVYWEIGHT FLEECE • FROM $135
+                    </span>
+                    <h3 class="font-display font-bold text-2xl sm:text-3xl text-white">Essentials & SP5DER Hoodies</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Fear of God Essentials ($135) & SP5DER Worldwide Web ($160) in XS–XL.</p>
+                  </div>
+                  <span class="w-10 h-10 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white group-hover:bg-white group-hover:text-obsidian transition shrink-0">↗</span>
+                </div>
+              </div>
+
+              <!-- 3 Bottom Bento Tiles -->
+              <div
+                onclick="navigateTo('category', 'FRAGRANCES')"
+                class="md:col-span-4 glass-card rounded-3xl overflow-hidden cursor-pointer group relative h-72 flex flex-col justify-end p-6"
+              >
+                <img
+                  src="${REAL_PHOTOS.jpgUltraMale}"
+                  alt="Designer Fragrances"
+                  class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-75"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/50 to-transparent"></div>
+                <div class="relative z-10">
+                  <span class="text-[10px] font-bold uppercase tracking-widest text-sky-300">SCENTS • $50 – $110</span>
+                  <h3 class="font-display font-bold text-xl text-white mt-1">JPG Fragrance Trio</h3>
+                  <p class="text-xs text-slate-300 mt-1">50mL, 100mL & 200mL bottles ready to ship.</p>
+                </div>
+              </div>
+
+              <div
+                onclick="navigateTo('category', 'ACCESSORIES')"
+                class="md:col-span-4 glass-card rounded-3xl overflow-hidden cursor-pointer group relative h-72 flex flex-col justify-end p-6"
+              >
+                <img
+                  src="${REAL_PHOTOS.pradaGlasses}"
+                  alt="Prada & Moncler"
+                  class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-75"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/50 to-transparent"></div>
+                <div class="relative z-10">
+                  <span class="text-[10px] font-bold uppercase tracking-widest text-sky-300">DESIGNER ACCESSORIES</span>
+                  <h3 class="font-display font-bold text-xl text-white mt-1">Prada Eyewear & Moncler</h3>
+                  <p class="text-xs text-slate-300 mt-1">Prada Symbole Glasses ($110) & Moncler Beanie ($259.99).</p>
+                </div>
+              </div>
+
+              <div
+                onclick="navigateTo('category', 'TECHNOLOGY')"
+                class="md:col-span-4 glass-card rounded-3xl overflow-hidden cursor-pointer group relative h-72 flex flex-col justify-end p-6"
+              >
+                <img
+                  src="${REAL_PHOTOS.beatsFitPro}"
+                  alt="Beats X Kim Audio"
+                  class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-75"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/50 to-transparent"></div>
+                <div class="relative z-10">
+                  <span class="text-[10px] font-bold uppercase tracking-widest text-sky-300">PERSONAL AUDIO • $150</span>
+                  <h3 class="font-display font-bold text-xl text-white mt-1">Beats Fit Pro</h3>
+                  <p class="text-xs text-slate-300 mt-1">Moon, Dune & Earth neutral tones with Spatial Audio.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- FEATURED PRODUCTS -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+            <div class="flex items-end justify-between mb-8">
+              <div>
+                <p class="text-xs font-semibold tracking-[0.2em] uppercase text-slate-400 mb-1">FULL LINEUP</p>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">FEATURED SAMPLE ITEMS</h2>
+              </div>
+              <button onclick="navigateTo('shop')" class="outline-btn px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider">Shop All (${state.products.length})</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${featuredProducts.map(renderProductCard).join('')}
+            </div>
+          </section>
+
+          <!-- DROP OF THE WEEK SPOTLIGHT + COUNTDOWN TIMER -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+            <div class="chrome-border rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+              <div class="absolute -right-24 -bottom-24 w-96 h-96 rounded-full bg-sky-500/10 blur-3xl pointer-events-none"></div>
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                <div class="lg:col-span-5">
+                  <div onclick="navigateTo('product', '${dropOfWeek.id}')" class="relative aspect-square rounded-2xl overflow-hidden bg-obsidian cursor-pointer group border border-white/10">
+                    <img src="${dropOfWeek.image}" alt="${dropOfWeek.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+                    <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-obsidian/85 border border-white/15 text-[10px] font-bold uppercase tracking-widest text-sky-300">
+                      SAMPLE LISTING
+                    </span>
+                  </div>
+                </div>
+                <div class="lg:col-span-7 space-y-5">
+                  <div class="flex flex-wrap items-center justify-between gap-4">
+                    <span class="px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/30 text-sky-300 text-[11px] font-bold tracking-widest uppercase">
+                      FEATURED SAMPLE PRODUCT
+                    </span>
+                    <div id="drop-countdown-timer" class="flex items-center gap-2"></div>
+                  </div>
+
+                  <h2 class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
+                    ${dropOfWeek.name}
+                  </h2>
+                  <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                    ${dropOfWeek.description}
+                  </p>
+                  <div class="flex flex-wrap items-baseline gap-4">
+                    <span class="font-display text-3xl font-bold text-white">${formatAUD(dropOfWeek.price)} AUD</span>
+                    <span class="text-xs text-emerald-400 font-semibold">● Only Sample listing · availability not verified</span>
+                  </div>
+                  <div class="flex flex-wrap gap-3 pt-2">
+                    <button onclick="navigateTo('product', '${dropOfWeek.id}')" class="silver-btn px-7 py-4 rounded-xl text-xs font-bold tracking-[0.18em] uppercase">
+                      VIEW SAMPLE ITEM
+                    </button>
+                    <button onclick="copyCode('VANTRO10')" class="outline-btn px-6 py-4 rounded-xl text-xs font-mono font-bold tracking-widest uppercase">
+                      COPY CODE: VANTRO10
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7 CURATED CATEGORY CARDS -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <p class="text-xs font-semibold tracking-[0.2em] uppercase text-sky-400 mb-2">DEPARTMENTS</p>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">CURATED COLLECTIONS</h2>
+              </div>
+              <button onclick="navigateTo('shop')" class="text-xs font-semibold tracking-widest uppercase text-slate-300 hover:text-white inline-flex items-center gap-2">
+                <span>View Entire Catalog (${state.products.length})</span>
+                <span>→</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              ${CATEGORIES.map((cat, idx) => `
+                <div
+                  onclick="navigateTo('category', '${cat.id}')"
+                  class="glass-card rounded-2xl overflow-hidden cursor-pointer group relative h-64 flex flex-col justify-end p-6 ${idx === 0 ? 'sm:col-span-2' : ''}"
+                >
+                  <img
+                    src="${cat.image}"
+                    alt="${cat.title}"
+                    onerror="this.src='https://placehold.co/800x600/16181f/e2e8f0?text=${encodeURIComponent(cat.title)}'"
+                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-75"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-transparent"></div>
+                  <div class="relative z-10">
+                    <h3 class="font-display font-bold text-xl text-white tracking-wider">${cat.title}</h3>
+                    <p class="text-xs text-slate-300 mt-1">${cat.subtitle}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- INSIDE THE VAULT — CRISP PHOTOGRAPHY OF EVERY PRODUCT WE SELL -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <p class="text-xs font-semibold tracking-[0.2em] uppercase text-sky-400 mb-2">INSIDE THE VAULT</p>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">PRODUCT SHOWCASE</h2>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 max-w-md">
+                Click any product category card below to choose your exact size, colourway, or bottle volume.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              ${PRODUCT_TYPE_GALLERY.map(item => `
+                <div
+                  onclick="navigateTo('product', '${item.productId}')"
+                  class="glass-card rounded-2xl overflow-hidden cursor-pointer group relative h-80 flex flex-col justify-end p-5"
+                >
+                  <img
+                    src="${item.image}"
+                    alt="${item.title}"
+                    onerror="this.src='https://placehold.co/800x800/16181f/e2e8f0?text=${encodeURIComponent(item.title)}'"
+                    class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition duration-700 opacity-85 group-hover:opacity-100"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-transparent"></div>
+                  <div class="relative z-10">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="inline-block px-2.5 py-0.5 rounded-md bg-obsidian/80 backdrop-blur-md border border-white/15 text-[9px] font-bold uppercase tracking-widest text-sky-300">
+                        ${item.badge}
+                      </span>
+                      <span class="text-xs font-display font-bold text-white bg-obsidian/80 px-2.5 py-0.5 rounded-md border border-white/15">
+                        ${item.priceLabel}
+                      </span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white leading-snug">${item.title}</h3>
+                    <p class="text-[11px] text-slate-300 mt-1">${item.subtitle}</p>
+                    <div class="mt-3 pt-2.5 border-t border-white/15 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-white">
+                      <span>Select Size & Buy</span>
+                      <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // --- B. SHOP ALL & DEDICATED CATEGORY PAGE ---
+    function renderCatalogPage() {
+      const activeCategoryObj = CATEGORIES.find(c => c.id === state.filters.category);
+      const brands = ['ALL', ...new Set(state.products.map(p => p.brand))];
+
+      // Filter products
+      let filtered = state.products.filter(p => {
+        const matchesCat = state.filters.category === 'ALL' || p.category === state.filters.category;
+        const matchesPrice = p.price <= state.filters.maxPrice;
+        const matchesBrand = state.filters.brand === 'ALL' || p.brand === state.filters.brand;
+        const matchesStock = !state.filters.inStockOnly || p.stock > 0;
+        const q = state.filters.search.trim().toLowerCase();
+        const matchesSearch = !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.brand.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q);
+        return matchesCat && matchesPrice && matchesBrand && matchesStock && matchesSearch;
+      });
+
+      // Sort products
+      if (state.filters.sort === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (state.filters.sort === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (state.filters.sort === 'newest') {
+        filtered.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+      } else {
+        filtered.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+      }
+
+      return `
+        <div class="animate-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+          <!-- Category / Shop Banner -->
+          <div class="glass-card rounded-3xl p-8 sm:p-10 mb-8 relative overflow-hidden">
+            ${activeCategoryObj ? `
+              <img src="${activeCategoryObj.image}" alt="${activeCategoryObj.title}" class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none" />
+            ` : ''}
+            <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2 text-xs text-slate-400 mb-2">
+                  <button onclick="navigateTo('home')" class="hover:text-white">HOME</button>
+                  <span>/</span>
+                  <span class="text-white uppercase">${activeCategoryObj ? activeCategoryObj.title : 'ALL PRODUCTS'}</span>
+                </div>
+                <h1 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-wide">
+                  ${activeCategoryObj ? activeCategoryObj.title : 'ALL VAULT INVENTORY'}
+                </h1>
+                <p class="text-sm sm:text-base text-slate-300 mt-2 max-w-2xl">
+                  ${activeCategoryObj ? activeCategoryObj.subtitle : 'Browse our complete curated selection of clothing, sneakers, fragrances, tech, and trending lifestyle drops in AUD.'}
+                </p>
+              </div>
+              <div class="text-xs text-slate-400 font-medium">
+                Showing <span class="text-white font-bold">${filtered.length}</span> ${filtered.length === 1 ? 'product' : 'products'}
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Quick Pills -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6">
+            <button
+              onclick="state.filters.category = 'ALL'; renderApp()"
+              class="px-4 py-2 rounded-xl text-xs font-semibold tracking-wider uppercase whitespace-nowrap transition ${state.filters.category === 'ALL' ? 'silver-btn' : 'outline-btn'}"
+            >
+              All (${state.products.length})
+            </button>
+            ${CATEGORIES.map(c => `
+              <button
+                onclick="state.filters.category = '${c.id}'; renderApp()"
+                class="px-4 py-2 rounded-xl text-xs font-semibold tracking-wider uppercase whitespace-nowrap transition ${state.filters.category === c.id ? 'silver-btn' : 'outline-btn'}"
+              >
+                ${c.title}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Filters & Sort Toolbar -->
+          <div class="glass-card rounded-2xl p-4 sm:p-5 mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-center">
+            <!-- Brand Filter -->
+            <div>
+              <label class="block text-[10px] uppercase tracking-widest text-slate-400 mb-1.5">Brand / Curated Line</label>
+              <select
+                onchange="state.filters.brand = this.value; renderApp()"
+                class="w-full bg-[#0d0e12] border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+              >
+                ${brands.map(b => `<option value="${b}" ${state.filters.brand === b ? 'selected' : ''}>${b === 'ALL' ? 'All Brands' : b}</option>`).join('')}
+              </select>
+            </div>
+
+            <!-- Max Price Filter -->
+            <div>
+              <div class="flex justify-between text-[10px] uppercase tracking-widest text-slate-400 mb-1.5">
+                <span>Max Price (AUD)</span>
+                <span class="text-white font-bold">${formatAUD(state.filters.maxPrice)}</span>
+              </div>
+              <input
+                type="range"
+                min="50"
+                max="1000"
+                step="25"
+                value="${state.filters.maxPrice}"
+                oninput="state.filters.maxPrice = Number(this.value); renderApp()"
+                class="w-full accent-white cursor-pointer"
+              />
+            </div>
+
+            <!-- Sort Selector -->
+            <div>
+              <label class="block text-[10px] uppercase tracking-widest text-slate-400 mb-1.5">Sort By</label>
+              <select
+                onchange="state.filters.sort = this.value; renderApp()"
+                class="w-full bg-[#0d0e12] border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+              >
+                <option value="featured" ${state.filters.sort === 'featured' ? 'selected' : ''}>Popularity (Featured)</option>
+                <option value="newest" ${state.filters.sort === 'newest' ? 'selected' : ''}>Newest Arrivals</option>
+                <option value="price-asc" ${state.filters.sort === 'price-asc' ? 'selected' : ''}>Price: Low to High</option>
+                <option value="price-desc" ${state.filters.sort === 'price-desc' ? 'selected' : ''}>Price: High to Low</option>
+              </select>
+            </div>
+
+            <!-- In Stock & Reset -->
+            <div class="flex items-center justify-between sm:justify-end gap-4 pt-2 sm:pt-4">
+              <label class="inline-flex items-center gap-2 cursor-pointer text-xs text-slate-300">
+                <input
+                  type="checkbox"
+                  ${state.filters.inStockOnly ? 'checked' : ''}
+                  onchange="state.filters.inStockOnly = this.checked; renderApp()"
+                  class="rounded bg-obsidian border-white/20 accent-white"
+                />
+                <span>In Stock Only</span>
+              </label>
+              <button
+                onclick="state.filters = { search: '', category: 'ALL', maxPrice: 1000, brand: 'ALL', inStockOnly: false, sort: 'featured' }; renderApp()"
+                class="text-xs text-sky-400 hover:text-sky-300 underline"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Product Grid -->
+          ${filtered.length > 0 ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${filtered.map(renderProductCard).join('')}
+            </div>
+          ` : `
+            <div class="glass-card rounded-3xl p-14 text-center space-y-4">
+              <h3 class="font-display text-xl font-bold text-white">No matching items found</h3>
+              <p class="text-sm text-slate-400 max-w-md mx-auto">Try widening your price slider, clearing search terms, or switching categories.</p>
+              <button onclick="state.filters = { search: '', category: 'ALL', maxPrice: 1000, brand: 'ALL', inStockOnly: false, sort: 'featured' }; renderApp()" class="silver-btn px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider">
+                Reset All Filters
+              </button>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // --- C. PRODUCT DETAIL PAGE ---
+    let pdpSelection = { productId: null, color: null, size: null, qty: 1, activeImage: null, sizeError: false };
+
+    function selectProductVariant(color) {
+      pdpSelection.color = color;
+      const product = state.products.find(p => p.id === pdpSelection.productId);
+      if (product && product.variantImages && product.variantImages[color]) pdpSelection.activeImage = product.variantImages[color];
+      renderApp();
+    }
+
+    function handlePdpAddToCart(productId, redirectCheckout) {
+      const product = state.products.find(p => p.id === productId);
+      if (!product) return;
+
+      if (product.sizes && product.sizes.length > 0 && !pdpSelection.size) {
+        pdpSelection.sizeError = true;
+        showToast('Please choose your required size / option before continuing.', 'error');
+        renderApp();
+        return;
+      }
+
+      pdpSelection.sizeError = false;
+      addToCart(productId, pdpSelection.qty, pdpSelection.color, pdpSelection.size, redirectCheckout);
+    }
+
+    function renderProductDetailPage(productId) {
+      const product = state.products.find(p => p.id === productId);
+      if (!product) {
+        return `<div class="max-w-4xl mx-auto py-20 text-center"><h2 class="text-2xl font-bold">Product not found</h2><button onclick="navigateTo('shop')" class="silver-btn mt-4 px-6 py-3 rounded-xl text-xs font-bold">Back to Shop</button></div>`;
+      }
+
+      if (pdpSelection.productId !== product.id) {
+        pdpSelection = {
+          productId: product.id,
+          color: (product.colors && product.colors[0]) || 'Standard',
+          size: null, // Starts unselected so customer is required to pick their size
+          qty: 1,
+          activeImage: product.image,
+          sizeError: false
+        };
+      }
+
+      const galleryImages = (product.gallery && product.gallery.length > 0) ? product.gallery : [product.image];
+      const currentHeroImage = pdpSelection.activeImage || product.image;
+      const activeUnitPrice = getUnitPrice(product, pdpSelection.size);
+      const isWishlisted = state.wishlist.includes(product.id);
+      const related = state.products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+
+      return `
+        <div class="animate-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+          <!-- Breadcrumb -->
+          <div class="flex items-center gap-2 text-xs text-slate-400 mb-6">
+            <button onclick="navigateTo('home')" class="hover:text-white">HOME</button>
+            <span>/</span>
+            <button onclick="navigateTo('category', '${product.category}')" class="hover:text-white">${product.category}</button>
+            <span>/</span>
+            <span class="text-slate-200 truncate">${product.name}</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <!-- Left: High-Res Product Image & Multi-Angle Thumbnails -->
+            <div class="lg:col-span-6 space-y-3">
+              <div class="glass-card rounded-3xl overflow-hidden aspect-square relative bg-[#0a0b0f]">
+                <img
+                  src="${currentHeroImage}"
+                  alt="${product.name}"
+                  onerror="this.src='https://placehold.co/800x800/16181f/e2e8f0?text=VANTRO'"
+                  class="w-full h-full object-cover transition duration-500"
+                />
+                <div class="absolute top-4 left-4 flex gap-2">
+                  <span class="px-3 py-1 rounded-lg bg-obsidian/85 backdrop-blur-md border border-white/15 text-[10px] font-semibold tracking-widest uppercase text-slate-300">
+                    ${product.brand}
+                  </span>
+                </div>
+                <a href="${(PHOTO_SOURCES[product.id] || {url:'#',label:'Photo reference unavailable'}).url}" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-xs text-slate-400 underline underline-offset-2 hover:text-white">Photo source: ${(PHOTO_SOURCES[product.id] || {label:'reference unavailable'}).label}</a>
+              </div>
+
+              ${galleryImages.length > 1 ? `
+                <div class="grid grid-cols-4 gap-3">
+                  ${galleryImages.map(imgUrl => `
+                    <button
+                      type="button"
+                      onclick="pdpSelection.activeImage = '${imgUrl.replace(/'/g, "\\'")}'; renderApp()"
+                      class="rounded-2xl overflow-hidden aspect-square border-2 transition ${currentHeroImage === imgUrl ? 'border-white shadow-glow' : 'border-white/10 opacity-65 hover:opacity-100'}"
+                    >
+                      <img src="${imgUrl}" alt="${product.name.replace(/"/g, '&quot;')} angle" class="w-full h-full object-cover" />
+                    </button>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Right: Product Info, Mandatory Size Selection & Actions -->
+            <div class="lg:col-span-6 space-y-6">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">${product.brand}</span>
+                  <span class="text-xs font-medium ${product.stock > 0 ? 'text-emerald-400' : 'text-rose-400'}">
+                    Sample listing · availability not verified
+                  </span>
+                </div>
+                <h1 class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">${product.name}</h1>
+                <div class="flex items-center gap-3 mt-3">
+                  <span class="font-display text-3xl font-bold text-white">${formatAUD(activeUnitPrice)}</span>
+                  <span class="text-xs text-slate-400 uppercase tracking-wider">AUD · sample price</span>
+                </div>
+              </div>
+
+              <p class="text-sm text-slate-300 leading-relaxed">${product.description}</p>
+
+              <!-- Colour / Variant Selector -->
+              ${product.colors && product.colors.length > 0 ? `
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                    Colour / Edition: <span class="text-white">${pdpSelection.color}</span>
+                  </label>
+                  <div class="flex flex-wrap gap-2">
+                    ${product.colors.map(col => `
+                      <button
+                        type="button"
+                        onclick="selectProductVariant('${col.replace(/'/g, "\\'")}')"
+                        class="px-3.5 py-2 rounded-xl text-xs font-medium border transition ${pdpSelection.color === col ? 'bg-white text-obsidian border-white font-bold' : 'bg-obsidian text-slate-300 border-white/15 hover:border-white/40'}"
+                      >
+                        ${col}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              <!-- Mandatory Size / Volume Selector -->
+              ${product.sizes && product.sizes.length > 0 ? `
+                <div class="p-4 rounded-2xl border ${pdpSelection.sizeError ? 'border-rose-400 bg-rose-500/10' : 'border-white/15 bg-white/[0.02]'}">
+                  <div class="flex items-center justify-between mb-2.5">
+                    <label class="text-xs font-bold uppercase tracking-wider text-white">
+                      Select Your Size / Option *
+                    </label>
+                    <span class="text-[11px] ${pdpSelection.size ? 'text-emerald-400' : 'text-amber-300'} font-medium">
+                      ${pdpSelection.size ? `Selected: ${pdpSelection.size}` : 'Required before adding'}
+                    </span>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    ${product.sizes.map(sz => {
+                      const szPrice = product.sizePrices && product.sizePrices[sz] !== undefined ? ` (${formatAUD(product.sizePrices[sz])})` : '';
+                      return `
+                        <button
+                          type="button"
+                          onclick="pdpSelection.size = '${sz.replace(/'/g, "\\'")}'; pdpSelection.sizeError = false; renderApp()"
+                          class="px-4 py-2.5 rounded-xl text-xs font-semibold border transition ${pdpSelection.size === sz ? 'silver-btn border-white font-bold shadow-glow' : 'bg-obsidian text-slate-200 border-white/15 hover:border-white/40'}"
+                        >
+                          ${sz}${szPrice}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              <!-- Quantity & Purchase Actions -->
+              <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                <div class="inline-flex items-center justify-between sm:justify-start rounded-xl bg-obsidian border border-white/15 px-2">
+                  <button type="button" onclick="pdpSelection.qty = Math.max(1, pdpSelection.qty - 1); renderApp()" class="px-3.5 py-3 text-slate-300 hover:text-white font-bold">−</button>
+                  <span class="px-4 py-3 text-sm font-bold text-white">${pdpSelection.qty}</span>
+                  <button type="button" onclick="pdpSelection.qty = Math.min(${product.stock || 1}, pdpSelection.qty + 1); renderApp()" class="px-3.5 py-3 text-slate-300 hover:text-white font-bold">+</button>
+                </div>
+
+                <button
+                  type="button"
+                  ${product.stock <= 0 ? 'disabled' : ''}
+                  onclick="handlePdpAddToCart('${product.id}', false)"
+                  class="flex-1 outline-btn py-4 px-6 rounded-xl text-xs font-bold tracking-[0.18em] uppercase disabled:opacity-40"
+                >
+                  ADD TO CART
+                </button>
+
+                <button
+                  type="button"
+                  ${product.stock <= 0 ? 'disabled' : ''}
+                  onclick="handlePdpAddToCart('${product.id}', true)"
+                  class="flex-1 silver-btn py-4 px-6 rounded-xl text-xs font-bold tracking-[0.18em] uppercase shadow-glow disabled:opacity-40"
+                >
+                  BUY NOW
+                </button>
+
+                <button
+                  type="button"
+                  onclick="toggleWishlist('${product.id}', event)"
+                  aria-label="Save to Wishlist"
+                  class="p-4 rounded-xl outline-btn flex items-center justify-center"
+                >
+                  <svg class="w-5 h-5 ${isWishlisted ? 'fill-sky-400 text-sky-400' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Specifications Table -->
+              ${product.specs ? `
+                <div class="glass-card rounded-2xl p-5 space-y-2.5">
+                  <h3 class="font-display text-xs font-bold uppercase tracking-widest text-slate-400">Specifications & Details</h3>
+                  <div class="divide-y divide-white/[0.06] text-xs">
+                    ${Object.entries(product.specs).map(([k, v]) => `
+                      <div class="py-2 flex justify-between gap-4">
+                        <span class="text-slate-400">${k}</span>
+                        <span class="text-white font-medium text-right">${v}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- Customer Reviews Section -->
+          <section class="mt-16 pt-12 border-t border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-5 space-y-3">
+              <h3 class="font-display text-2xl font-bold text-white">Customer reviews</h3>
+              <p class="text-sm text-slate-400">This demo has no verified customer reviews. Any review you add is saved only in this browser.</p>
+              <form onsubmit="submitProductReview(event, '${product.id}')" class="glass-card rounded-2xl p-5 space-y-3 mt-4">
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-white">Leave a Review</h4>
+                <input id="rev-name" required placeholder="Your Name & City (e.g. Alex P., Sydney)" class="w-full bg-obsidian border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white" />
+                <select id="rev-rating" class="w-full bg-obsidian border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white">
+                  <option value="5">★★★★★ (5.0 - Exceptional)</option>
+                  <option value="4">★★★★☆ (4.0 - Great)</option>
+                  <option value="3">★★★☆☆ (3.0 - Good)</option>
+                </select>
+                <textarea id="rev-comment" required rows="3" placeholder="Share your experience with quality and delivery..." class="w-full bg-obsidian border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white"></textarea>
+                <button type="submit" class="silver-btn w-full py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider">Post Review</button>
+              </form>
+            </div>
+            <div class="lg:col-span-7 space-y-4">
+              ${product.reviews && product.reviews.length > 0 ? product.reviews.map(r => `
+                <div class="glass-card rounded-2xl p-5">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white">${r.user}</span>
+                    <span class="text-xs text-amber-300">${'★'.repeat(r.rating)}</span>
+                  </div>
+                  <p class="text-sm text-slate-300">${r.comment}</p>
+                </div>
+              `).join('') : `
+                <div class="glass-card rounded-2xl p-8 text-center text-sm text-slate-400">
+                  No verified customer reviews are available for this sample listing.
+                </div>
+              `}
+            </div>
+          </section>
+
+          <!-- Related Products -->
+          ${related.length > 0 ? `
+            <section class="mt-16 pt-12 border-t border-white/10">
+              <h3 class="font-display text-2xl font-bold text-white mb-6">Related in ${product.category}</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                ${related.map(renderProductCard).join('')}
+              </div>
+            </section>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function submitProductReview(e, productId) {
+      e.preventDefault();
+      const product = state.products.find(p => p.id === productId);
+      if (!product) return;
+      const user = document.getElementById('rev-name').value.trim();
+      const rating = Number(document.getElementById('rev-rating').value);
+      const comment = document.getElementById('rev-comment').value.trim();
+      product.reviews.unshift({ user, rating, comment });
+      saveState();
+      showToast('Thank you! Your review has been published.', 'success');
+      renderApp();
+    }
+
+    // --- D. DEDICATED SHOPPING CART PAGE ---
+    function renderCartPage() {
+      const { detailedItems, subtotal, shippingCost, total } = getCartTotals();
+      const freeShipThreshold = 200;
+      const progressPct = Math.min(100, (subtotal / freeShipThreshold) * 100);
+      const remainingForFree = Math.max(0, freeShipThreshold - subtotal);
+
+      return `
+        <div class="animate-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+          <div class="flex items-end justify-between mb-8">
+            <div>
+              <p class="text-xs font-semibold tracking-[0.2em] uppercase text-sky-400 mb-1">YOUR SELECTION</p>
+              <h1 class="font-display text-3xl sm:text-4xl font-bold text-white">SHOPPING CART</h1>
+            </div>
+            <button onclick="navigateTo('shop')" class="text-xs text-slate-300 hover:text-white underline">← Continue Shopping</button>
+          </div>
+
+          ${detailedItems.length === 0 ? `
+            <div class="glass-card rounded-3xl p-16 text-center space-y-5">
+              <div class="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 mx-auto flex items-center justify-center text-slate-400">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+              </div>
+              <h2 class="font-display text-2xl font-bold text-white">Your VANTRO cart is empty</h2>
+              <p class="text-sm text-slate-400 max-w-md mx-auto">Explore trending sneakers, designer fragrances, tech essentials, and limited apparel drops.</p>
+              <button onclick="navigateTo('shop')" class="silver-btn px-8 py-4 rounded-xl text-xs font-bold tracking-widest uppercase">Explore Catalog</button>
+            </div>
+          ` : `
+            <!-- Free Shipping Progress Bar -->
+            <div class="glass-card rounded-2xl p-4 sm:p-5 mb-8">
+              <div class="flex items-center justify-between text-xs mb-2">
+                <span class="text-slate-300">
+                  <strong class="text-amber-200">Demo estimate — not a real shipping offer.</strong> ${remainingForFree === 0
+                    ? 'You have unlocked <strong class="text-emerald-400">FREE Australian Standard Shipping</strong>!'
+                    : `Add <strong class="text-white">${formatAUD(remainingForFree)} AUD</strong> more for <strong class="text-white">FREE Australian Shipping</strong>`}
+                </span>
+                <span class="text-slate-400 font-mono">${Math.round(progressPct)}%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-sky-400 to-white transition-all duration-500" style="width: ${progressPct}%"></div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <!-- Cart Line Items -->
+              <div class="lg:col-span-8 space-y-4">
+                ${detailedItems.map(item => `
+                  <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <img
+                      src="${item.product.image}"
+                      alt="${item.product.name}"
+                      onclick="navigateTo('product', '${item.product.id}')"
+                      onerror="this.src='https://placehold.co/300x300/16181f/e2e8f0?text=VANTRO'"
+                      class="w-24 h-24 rounded-xl object-cover cursor-pointer bg-obsidian flex-shrink-0"
+                    />
+                    <div class="flex-1 min-w-0">
+                      <p class="text-[10px] uppercase tracking-widest text-slate-400">${item.product.brand}</p>
+                      <h3 onclick="navigateTo('product', '${item.product.id}')" class="font-display font-semibold text-base text-white hover:text-slate-200 cursor-pointer">
+                        ${item.product.name}
+                      </h3>
+                      <p class="text-xs text-slate-400 mt-1">
+                        Colour / Variant: <span class="text-slate-200">${item.color}</span> • Size: <span class="text-slate-200">${item.size}</span>
+                      </p>
+                      <p class="text-sm font-semibold text-white mt-2">${formatAUD(item.unitPrice)} AUD <span class="text-xs font-normal text-slate-500">each</span></p>
+                    </div>
+
+                    <div class="flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto gap-3 pt-3 sm:pt-0 border-t sm:border-t-0 border-white/10">
+                      <div class="inline-flex items-center rounded-xl bg-obsidian border border-white/15">
+                        <button onclick="updateCartQty('${item.key}', -1)" class="px-3 py-1.5 text-slate-300 hover:text-white font-bold">−</button>
+                        <span class="px-3 py-1.5 text-xs font-semibold text-white">${item.qty}</span>
+                        <button onclick="updateCartQty('${item.key}', 1)" class="px-3 py-1.5 text-slate-300 hover:text-white font-bold">+</button>
+                      </div>
+                      <div class="text-right">
+                        <p class="font-display font-bold text-base text-white">${formatAUD(item.lineTotal)}</p>
+                        <button onclick="removeFromCart('${item.key}')" class="text-[11px] uppercase tracking-wider text-rose-400 hover:text-rose-300 font-semibold mt-1">
+                          REMOVE
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Order Summary Box -->
+              <div class="lg:col-span-4">
+                <div class="glass-card rounded-3xl p-6 space-y-5 sticky top-28">
+                  <h2 class="font-display text-lg font-bold text-white tracking-wide">ORDER SUMMARY</h2>
+
+                  <div class="space-y-3 text-sm border-b border-white/10 pb-4">
+                    <div class="flex justify-between text-slate-300">
+                      <span>Subtotal</span>
+                      <span class="font-medium text-white">${formatAUD(subtotal)} AUD</span>
+                    </div>
+                    <div class="flex justify-between text-slate-300">
+                      <span>Estimated AU Shipping</span>
+                      <span class="font-medium ${shippingCost === 0 ? 'text-emerald-400' : 'text-white'}">
+                        ${shippingCost === 0 ? 'FREE' : formatAUD(shippingCost) + ' AUD'}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="flex justify-between items-baseline">
+                    <span class="text-sm font-semibold text-white">Total (AUD)</span>
+                    <span class="font-display text-2xl font-bold text-white">${formatAUD(total)}</span>
+                  </div>
+
+                  <button onclick="navigateTo('checkout')" class="w-full silver-btn py-4 rounded-xl text-xs font-bold tracking-[0.2em] uppercase">
+                    PROCEED TO CHECKOUT
+                  </button>
+
+                  <div class="text-[11px] text-slate-400 text-center space-y-1 pt-1">
+                    <p>Demo checkout only · no payment provider connected</p>
+                    <p>No payment will be taken</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // --- E. CHECKOUT & HOSTED PAYMENT GATEWAY SIMULATION ---
+    function renderCheckoutPage() {
+      const { detailedItems, subtotal, discountAmount, shippingCost, total } = getCartTotals();
+
+      if (detailedItems.length === 0) {
+        return `
+          <div class="max-w-xl mx-auto py-20 px-4 text-center space-y-4">
+            <h2 class="font-display text-2xl font-bold text-white">Your cart is empty</h2>
+            <p class="text-sm text-slate-400">Add items to your cart before proceeding to checkout.</p>
+            <button onclick="navigateTo('shop')" class="silver-btn px-6 py-3 rounded-xl text-xs font-bold uppercase">Return to Catalog</button>
+          </div>
+        `;
+      }
+
+      const gateways = [{ name: 'Simulated demo checkout', badge: 'NO PAYMENT' }];
+
+      return `
+        <div class="animate-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+          <div class="mb-8">
+            <button onclick="navigateTo('cart')" class="text-xs text-slate-400 hover:text-white mb-2 inline-block">← Back to Cart</button>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold text-white">DEMO CHECKOUT</h1>
+            <p class="mt-3 rounded-xl border border-amber-300/30 bg-amber-300/10 p-4 text-sm text-amber-100" role="note"><strong>Demo only:</strong> No payment is processed and no order will be fulfilled. Use fictional contact details. This page stores demo data in this browser only.</p>
+          </div>
+
+          <form onsubmit="processCheckoutOrder(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Left: Customer & Australian Shipping Details -->
+            <div class="lg:col-span-7 space-y-6">
+              <!-- Contact & Delivery -->
+              <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+                <h2 class="font-display text-lg font-bold text-white flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-white text-obsidian text-xs font-bold flex items-center justify-center">1</span>
+                  <span>Australian Delivery Information</span>
+                </h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="sm:col-span-2">
+                    <label class="block text-xs text-slate-400 mb-1.5">Demo name (use fictional details) *</label>
+                    <input id="chk-name" required type="text" placeholder="Demo name (fictional)" class="w-full bg-obsidian border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-white/40" />
+                  </div>
+                  <div>
+                    <label class="block text-xs text-slate-400 mb-1.5">Demo email (no email will be sent) *</label>
+                    <input id="chk-email" required type="email" placeholder="jordan@example.com.au" class="w-full bg-obsidian border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-white/40" />
+                  </div>
+                  <div>
+                    <label class="block text-xs text-slate-400 mb-1.5">Australian Mobile / Phone *</label>
+                    <input id="chk-phone" required type="tel" placeholder="0412 345 678" class="w-full bg-obsidian border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-white/40" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block text-xs text-slate-400 mb-1.5">Street Address *</label>
+                    <input id="chk-address" required type="text" placeholder="Unit 4, 128 George Street" class="w-full bg-obsidian border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-white/40" />
+                  </div>
+                  <div>
+                    <label class="block text-xs text-slate-400 mb-1.5">Suburb *</label>
+                    <input id="chk-suburb" required type="text" placeholder="Sydney" class="w-full bg-obsidian border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-white/40" />
+                  </div>
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-xs text-slate-400 mb-1.5">State *</label>
+                      <select id="chk-state" class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-3 text-sm text-white focus:outline-none">
+                        <option value="NSW">NSW</option>
+                        <option value="VIC">VIC</option>
+                        <option value="QLD">QLD</option>
+                        <option value="WA">WA</option>
+                        <option value="SA">SA</option>
+                        <option value="TAS">TAS</option>
+                        <option value="ACT">ACT</option>
+                        <option value="NT">NT</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-xs text-slate-400 mb-1.5">Postcode *</label>
+                      <input id="chk-postcode" required pattern="[0-9]{4}" maxlength="4" placeholder="2000" class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-3 text-sm text-white focus:outline-none focus:border-white/40" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Shipping Options -->
+              <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-4">
+                <h2 class="font-display text-lg font-bold text-white flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-white text-obsidian text-xs font-bold flex items-center justify-center">2</span>
+                  <span>Australian Shipping Method</span>
+                </h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label
+                    onclick="state.checkout.shippingMethod = 'standard'; renderApp()"
+                    class="p-4 rounded-2xl border cursor-pointer transition flex items-start justify-between ${state.checkout.shippingMethod === 'standard' ? 'bg-white/10 border-white' : 'bg-obsidian border-white/10 hover:border-white/25'}"
+                  >
+                    <div>
+                      <p class="text-sm font-semibold text-white">Standard shipping estimate</p>
+                      <p class="text-xs text-slate-400 mt-0.5">Illustrative estimate only</p>
+                    </div>
+                    <span class="text-xs font-bold text-white">${(subtotal - discountAmount) >= 200 ? 'FREE' : '$12.00'}</span>
+                  </label>
+
+                  <label
+                    onclick="state.checkout.shippingMethod = 'express'; renderApp()"
+                    class="p-4 rounded-2xl border cursor-pointer transition flex items-start justify-between ${state.checkout.shippingMethod === 'express' ? 'bg-white/10 border-white' : 'bg-obsidian border-white/10 hover:border-white/25'}"
+                  >
+                    <div>
+                      <p class="text-sm font-semibold text-white">Express shipping estimate</p>
+                      <p class="text-xs text-slate-400 mt-0.5">Illustrative estimate only</p>
+                    </div>
+                    <span class="text-xs font-bold text-white">$22.00</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Hosted Payment Gateway Selection -->
+              <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-4">
+                <div class="flex items-center justify-between">
+                  <h2 class="font-display text-lg font-bold text-white flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-white text-obsidian text-xs font-bold flex items-center justify-center">3</span>
+                    <span>Demo payment step</span>
+                  </h2>
+                  <span class="text-[11px] text-amber-200 font-medium">Simulation only</span>
+                </div>
+
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  This prototype has no payment connection. The next button creates a local sample order only; no card details or payment are requested.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  ${gateways.map(g => `
+                    <button
+                      type="button"
+                      onclick="state.checkout.selectedGateway = '${g.name}'; renderApp()"
+                      class="p-4 rounded-2xl border text-left transition flex items-center justify-between ${state.checkout.selectedGateway === g.name ? 'bg-white/10 border-white' : 'bg-obsidian border-white/10 hover:border-white/25'}"
+                    >
+                      <span class="text-xs font-semibold text-white">${g.name}</span>
+                      <span class="text-[9px] px-2 py-0.5 rounded bg-white/10 text-slate-300 font-bold">${g.badge}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Order Review & Promo Code -->
+            <div class="lg:col-span-5">
+              <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6 sticky top-28">
+                <h2 class="font-display text-lg font-bold text-white">ORDER REVIEW</h2>
+
+                <div class="space-y-3 max-h-64 overflow-y-auto pr-1">
+                  ${detailedItems.map(item => `
+                    <div class="flex items-center justify-between gap-3 text-xs">
+                      <div class="flex items-center gap-3 min-w-0">
+                        <img src="${item.product.image}" alt="${item.product.name}" class="w-12 h-12 rounded-lg object-cover bg-obsidian" />
+                        <div class="min-w-0">
+                          <p class="text-white font-medium truncate">${item.product.name}</p>
+                          <p class="text-slate-400">${item.color} • ${item.size} × ${item.qty}</p>
+                        </div>
+                      </div>
+                      <span class="text-white font-semibold whitespace-nowrap">${formatAUD(item.lineTotal)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <!-- Discount Code Box -->
+                <div class="pt-4 border-t border-white/10">
+                  <label class="block text-xs text-slate-400 mb-1.5">Discount / Promo Code</label>
+                  <div class="flex gap-2">
+                    <input
+                      type="text"
+                      id="discount-code-input"
+                      placeholder="Try VANTRO10 or WELCOME20"
+                      value="${state.checkout.appliedDiscount ? state.checkout.appliedDiscount.code : ''}"
+                      class="flex-1 bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white uppercase focus:outline-none"
+                    />
+                    <button type="button" onclick="applyDiscountCode()" class="outline-btn px-4 py-2.5 rounded-xl text-xs font-bold uppercase">
+                      Apply
+                    </button>
+                  </div>
+                  ${state.checkout.appliedDiscount ? `
+                    <div class="mt-2 flex items-center justify-between text-xs text-emerald-400">
+                      <span>Code <strong>${state.checkout.appliedDiscount.code}</strong> applied!</span>
+                      <button type="button" onclick="state.checkout.appliedDiscount = null; renderApp()" class="underline text-slate-400">Remove</button>
+                    </div>
+                  ` : ''}
+                </div>
+
+                <!-- Totals -->
+                <div class="space-y-2.5 pt-4 border-t border-white/10 text-sm">
+                  <div class="flex justify-between text-slate-300">
+                    <span>Subtotal</span>
+                    <span>${formatAUD(subtotal)}</span>
+                  </div>
+                  ${discountAmount > 0 ? `
+                    <div class="flex justify-between text-emerald-400">
+                      <span>Discount (${state.checkout.appliedDiscount.code})</span>
+                      <span>−${formatAUD(discountAmount)}</span>
+                    </div>
+                  ` : ''}
+                  <div class="flex justify-between text-slate-300">
+                    <span>Shipping (${state.checkout.shippingMethod === 'express' ? 'Express' : 'Standard'})</span>
+                    <span>${shippingCost === 0 ? 'FREE' : formatAUD(shippingCost)}</span>
+                  </div>
+                  <div class="flex justify-between items-baseline pt-3 border-t border-white/10">
+                    <span class="font-semibold text-white">Demo total (AUD)</span>
+                    <span class="font-display text-2xl font-bold text-white">${formatAUD(total)}</span>
+                  </div>
+                </div>
+
+                <button type="submit" class="w-full silver-btn py-4 rounded-xl text-xs font-bold tracking-[0.18em] uppercase shadow-glow">
+                  CREATE DEMO ORDER · ${formatAUD(total)}
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function applyDiscountCode() {
+      const codeInput = document.getElementById('discount-code-input');
+      if (!codeInput) return;
+      const entered = codeInput.value.trim().toUpperCase();
+      const found = state.discounts.find(d => d.code.toUpperCase() === entered && d.active);
+      if (found) {
+        state.checkout.appliedDiscount = found;
+        showToast(`Promo code ${found.code} applied!`, 'success');
+      } else {
+        showToast('Invalid or inactive discount code.', 'error');
+      }
+      renderApp();
+    }
+
+    function processCheckoutOrder(e) {
+      e.preventDefault();
+      const { detailedItems, subtotal, discountAmount, shippingCost, total } = getCartTotals();
+      if (detailedItems.length === 0) return;
+
+      const customer = {
+        name: document.getElementById('chk-name').value.trim(),
+        email: document.getElementById('chk-email').value.trim(),
+        phone: document.getElementById('chk-phone').value.trim(),
+        address: document.getElementById('chk-address').value.trim(),
+        suburb: document.getElementById('chk-suburb').value.trim(),
+        state: document.getElementById('chk-state').value,
+        postcode: document.getElementById('chk-postcode').value.trim()
+      };
+
+      // Decrement inventory stock
+      detailedItems.forEach(item => {
+        const prod = state.products.find(p => p.id === item.productId);
+        if (prod) {
+          prod.stock = Math.max(0, prod.stock - item.qty);
+        }
+      });
+
+      const orderNumber = 'VNT-' + Math.floor(100000 + Math.random() * 900000);
+      const newOrder = {
+        orderNumber,
+        date: new Date().toLocaleString('en-AU', { dateStyle: 'medium', timeStyle: 'short' }),
+        status: 'Processing',
+        customer,
+        shippingMethod: state.checkout.shippingMethod === 'express' ? 'Express shipping estimate' : 'Standard shipping estimate',
+        paymentProvider: state.checkout.selectedGateway,
+        items: detailedItems.map(i => ({
+          name: i.product.name,
+          brand: i.product.brand,
+          image: i.product.image,
+          color: i.color,
+          size: i.size,
+          qty: i.qty,
+          price: i.unitPrice
+        })),
+        subtotal,
+        discountAmount,
+        shippingCost,
+        total
+      };
+
+      state.orders.unshift(newOrder);
+      state.lastOrder = newOrder;
+      state.cart = [];
+      state.checkout.appliedDiscount = null;
+      saveState();
+
+      showToast(`Demo order ${orderNumber} saved in this browser. No payment taken.`, 'success');
+      navigateTo('confirmation');
+    }
+
+    // --- F. ORDER CONFIRMATION PAGE ---
+    function renderConfirmationPage() {
+      const order = state.lastOrder || state.orders[0];
+      if (!order) {
+        return `<div class="py-20 text-center"><button onclick="navigateTo('home')" class="silver-btn px-6 py-3 rounded-xl text-xs font-bold">Return Home</button></div>`;
+      }
+
+      return `
+        <div class="animate-view max-w-3xl mx-auto px-4 sm:px-6 pt-12">
+          <div class="glass-card rounded-3xl p-8 sm:p-10 space-y-8 border border-emerald-400/30">
+            <div class="text-center space-y-3">
+              <div class="w-16 h-16 rounded-full bg-emerald-400/15 border border-emerald-400/40 text-emerald-300 mx-auto flex items-center justify-center">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <span class="inline-block px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono text-slate-300">
+                ORDER #${order.orderNumber}
+              </span>
+              <h1 class="font-display text-3xl sm:text-4xl font-bold text-white">DEMO ORDER RECORDED</h1>
+              <p class="text-sm text-slate-300 max-w-lg mx-auto">
+                Demo order saved for <strong class="text-white">${order.customer.name}</strong>. No payment was taken and no order will be fulfilled.
+              </p>
+            </div>
+
+            <!-- Local demo status -->
+            <div class="p-4 rounded-2xl bg-sky-500/10 border border-sky-400/25 flex items-start gap-3 text-xs text-sky-200">
+              <svg class="w-5 h-5 text-sky-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <div>
+                <p class="font-semibold text-white">No email or receipt was sent</p>
+                <p class="text-slate-300 mt-0.5">This sample order exists only in this browser's local storage.</p>
+              </div>
+            </div>
+
+            <!-- Demo order summary -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs bg-obsidian/70 p-5 rounded-2xl border border-white/10">
+              <div>
+                <p class="text-slate-400 uppercase tracking-wider mb-1">Shipping Destination</p>
+                <p class="text-white font-medium">${order.customer.name}</p>
+                <p class="text-slate-300">${order.customer.address}</p>
+                <p class="text-slate-300">${order.customer.suburb}, ${order.customer.state} ${order.customer.postcode}</p>
+                <p class="text-slate-400 mt-1">${order.customer.phone}</p>
+              </div>
+              <div>
+                <p class="text-slate-400 uppercase tracking-wider mb-1">Demo shipping & payment</p>
+                <p class="text-white font-medium">${order.shippingMethod}</p>
+                <p class="text-slate-300">${order.paymentProvider}</p>
+                <p class="text-emerald-400 font-medium mt-1">Status: Demo only · not processing</p>
+              </div>
+            </div>
+
+            <!-- Purchased Items -->
+            <div class="space-y-3">
+              <h3 class="font-display text-xs font-bold uppercase tracking-widest text-slate-400">Purchased Items</h3>
+              ${order.items.map(item => `
+                <div class="flex items-center justify-between gap-3 py-2 border-b border-white/[0.06] text-xs">
+                  <div class="flex items-center gap-3">
+                    <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-lg object-cover" />
+                    <div>
+                      <p class="text-white font-semibold">${item.name}</p>
+                      <p class="text-slate-400">${item.color} • ${item.size} × ${item.qty}</p>
+                    </div>
+                  </div>
+                  <span class="text-white font-bold">${formatAUD(item.price * item.qty)}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Total Paid -->
+            <div class="flex items-center justify-between pt-2">
+              <span class="text-sm font-semibold text-slate-300">Total Amount Paid</span>
+              <span class="font-display text-2xl font-bold text-white">${formatAUD(order.total)} AUD</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <button onclick="navigateTo('home')" class="flex-1 silver-btn py-3.5 rounded-xl text-xs font-bold uppercase tracking-widest">Continue Exploring</button>
+              <button onclick="navigateTo('admin'); state.adminTab = 'orders'; renderApp()" class="flex-1 outline-btn py-3.5 rounded-xl text-xs font-semibold uppercase tracking-widest">View in Admin Orders</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- G. ADMIN & INVENTORY MANAGEMENT DASHBOARD ---
+    function renderAdminPage() {
+      const totalRevenue = state.orders.reduce((s, o) => s + o.total, 0);
+      const totalUnits = state.products.reduce((s, p) => s + p.stock, 0);
+
+      return `
+        <div class="animate-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+          <!-- Admin Header -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            <div>
+              <div class="inline-flex items-center gap-2 text-xs text-emerald-400 font-semibold tracking-widest uppercase mb-1">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>VANTRO MERCHANT CONSOLE</span>
+              </div>
+              <h1 class="font-display text-3xl sm:text-4xl font-bold text-white">ADMIN & INVENTORY PORTAL</h1>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="resetDemoCatalog()" class="outline-btn px-4 py-2.5 rounded-xl text-xs text-slate-300">Reset Default Demo Data</button>
+              <button onclick="navigateTo('home')" class="silver-btn px-4 py-2.5 rounded-xl text-xs font-bold uppercase">Exit to Storefront</button>
+            </div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div class="glass-card rounded-2xl p-5">
+              <p class="text-[11px] uppercase tracking-wider text-slate-400">Total Products</p>
+              <p class="font-display text-2xl font-bold text-white mt-1">${state.products.length}</p>
+            </div>
+            <div class="glass-card rounded-2xl p-5">
+              <p class="text-[11px] uppercase tracking-wider text-slate-400">Units in Stock</p>
+              <p class="font-display text-2xl font-bold text-white mt-1">${totalUnits}</p>
+            </div>
+            <div class="glass-card rounded-2xl p-5">
+              <p class="text-[11px] uppercase tracking-wider text-slate-400">Customer Orders</p>
+              <p class="font-display text-2xl font-bold text-white mt-1">${state.orders.length}</p>
+            </div>
+            <div class="glass-card rounded-2xl p-5">
+              <p class="text-[11px] uppercase tracking-wider text-slate-400">Gross Sales (AUD)</p>
+              <p class="font-display text-2xl font-bold text-emerald-400 mt-1">${formatAUD(totalRevenue)}</p>
+            </div>
+          </div>
+
+          <!-- Admin Navigation Tabs -->
+          <div class="flex gap-2 border-b border-white/10 pb-4 mb-8 overflow-x-auto">
+            <button onclick="state.adminTab = 'inventory'; renderApp()" class="px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider ${state.adminTab === 'inventory' ? 'silver-btn' : 'outline-btn'}">
+              1. Products & Stock (${state.products.length})
+            </button>
+            <button onclick="state.adminTab = 'orders'; renderApp()" class="px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider ${state.adminTab === 'orders' ? 'silver-btn' : 'outline-btn'}">
+              2. Customer Orders (${state.orders.length})
+            </button>
+            <button onclick="state.adminTab = 'discounts'; renderApp()" class="px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider ${state.adminTab === 'discounts' ? 'silver-btn' : 'outline-btn'}">
+              3. Discount Codes (${state.discounts.length})
+            </button>
+          </div>
+
+          <!-- TAB 1: INVENTORY MANAGEMENT -->
+          ${state.adminTab === 'inventory' ? `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <!-- Add / Edit Product Form -->
+              <div class="lg:col-span-5">
+                <form onsubmit="saveAdminProduct(event)" class="glass-card rounded-3xl p-6 space-y-4">
+                  <div class="flex items-center justify-between">
+                    <h2 class="font-display text-lg font-bold text-white">
+                      ${state.editingProductId ? 'Edit Product' : 'Add New Trending Product'}
+                    </h2>
+                    ${state.editingProductId ? `<button type="button" onclick="state.editingProductId = null; renderApp()" class="text-xs text-rose-400 underline">Cancel Edit</button>` : ''}
+                  </div>
+
+                  ${(() => {
+                    const ep = state.editingProductId ? state.products.find(p => p.id === state.editingProductId) : null;
+                    return `
+                      <div>
+                        <label class="block text-xs text-slate-400 mb-1">Product Name *</label>
+                        <input id="adm-name" required value="${ep ? ep.name : ''}" placeholder="e.g. Obsidian Tech Fleece Set" class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white" />
+                      </div>
+                      <div class="grid grid-cols-2 gap-3">
+                        <div>
+                          <label class="block text-xs text-slate-400 mb-1">Brand / Line *</label>
+                          <input id="adm-brand" required value="${ep ? ep.brand : ''}" placeholder="e.g. VANTRO Vault" class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white" />
+                        </div>
+                        <div>
+                          <label class="block text-xs text-slate-400 mb-1">Category *</label>
+                          <select id="adm-category" class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white">
+                            ${CATEGORIES.map(c => `<option value="${c.id}" ${ep && ep.category === c.id ? 'selected' : ''}>${c.title}</option>`).join('')}
+                          </select>
+                        </div>
+                      </div>
+                      <div class="grid grid-cols-2 gap-3">
+                        <div>
+                          <label class="block text-xs text-slate-400 mb-1">Price (AUD $) *</label>
+                          <input id="adm-price" required type="number" step="0.01" min="1" value="${ep ? ep.price : ''}" placeholder="220" class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white" />
+                        </div>
+                        <div>
+                          <label class="block text-xs text-slate-400 mb-1">Stock Quantity *</label>
+                          <input id="adm-stock" required type="number" min="0" value="${ep ? ep.stock : '10'}" class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white" />
+                        </div>
+                      </div>
+                      <div>
+                        <label class="block text-xs text-slate-400 mb-1">Product Image URL (or upload file below) *</label>
+                        <input id="adm-image" required value="${ep ? ep.image : 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80'}" class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white" />
+                        <input type="file" accept="image/*" onchange="handleAdminImageUpload(event)" class="mt-2 block w-full text-[11px] text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-white/10 file:text-white hover:file:bg-white/20" />
+                      </div>
+                      <div class="grid grid-cols-2 gap-3">
+                        <div>
+                          <label class="block text-xs text-slate-400 mb-1">Colours (comma separated)</label>
+                          <input id="adm-colors" value="${ep && ep.colors ? ep.colors.join(', ') : 'Obsidian Black, Silver'}" class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white" />
+                        </div>
+                        <div>
+                          <label class="block text-xs text-slate-400 mb-1">Sizes (comma separated)</label>
+                          <input id="adm-sizes" value="${ep && ep.sizes ? ep.sizes.join(', ') : 'S, M, L, XL'}" class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white" />
+                        </div>
+                      </div>
+                      <div>
+                        <label class="block text-xs text-slate-400 mb-1">Product Description *</label>
+                        <textarea id="adm-desc" required rows="3" placeholder="Enter accurate product details..." class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white">${ep ? ep.description : ''}</textarea>
+                      </div>
+                      <button type="submit" class="w-full silver-btn py-3.5 rounded-xl text-xs font-bold uppercase tracking-widest">
+                        ${state.editingProductId ? 'Update Product' : '+ Publish to Storefront'}
+                      </button>
+                    `;
+                  })()}
+                </form>
+              </div>
+
+              <!-- Current Inventory Table -->
+              <div class="lg:col-span-7 space-y-3">
+                <h2 class="font-display text-lg font-bold text-white mb-2">Active Storefront Inventory</h2>
+                ${state.products.map(p => `
+                  <div class="glass-card rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <img src="${p.image}" alt="${p.name}" class="w-14 h-14 rounded-xl object-cover bg-obsidian flex-shrink-0" />
+                      <div class="min-w-0">
+                        <span class="text-[10px] uppercase tracking-wider text-sky-400 font-semibold">${p.category} • ${p.brand}</span>
+                        <h3 class="text-sm font-semibold text-white truncate">${p.name}</h3>
+                        <p class="text-xs text-slate-300 mt-0.5">${formatAUD(p.price)} AUD • <span class="${p.stock > 0 ? 'text-emerald-400' : 'text-rose-400'}">${p.stock} in stock</span></p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2 self-end sm:self-center">
+                      <button onclick="quickAdjustStock('${p.id}', 1)" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-white">+1 Stock</button>
+                      <button onclick="state.editingProductId = '${p.id}'; renderApp()" class="px-3 py-1.5 rounded-lg outline-btn text-xs">Edit</button>
+                      <button onclick="deleteAdminProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs">Delete</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- TAB 2: CUSTOMER ORDERS -->
+          ${state.adminTab === 'orders' ? `
+            <div class="space-y-4">
+              ${state.orders.length === 0 ? `
+                <div class="glass-card rounded-3xl p-12 text-center text-sm text-slate-400">
+                  No demo orders yet. Create a local demo order to see the sample order record here.
+                </div>
+              ` : state.orders.map(order => `
+                <div class="glass-card rounded-2xl p-6 space-y-4">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+                    <div>
+                      <div class="flex items-center gap-3">
+                        <span class="font-mono text-sm font-bold text-white">${order.orderNumber}</span>
+                        <span class="text-xs text-slate-400">${order.date}</span>
+                      </div>
+                      <p class="text-xs text-slate-300 mt-1">
+                        Customer: <strong>${order.customer.name}</strong> (${order.customer.email}) • ${order.customer.suburb}, ${order.customer.state} ${order.customer.postcode}
+                      </p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <span class="font-display font-bold text-lg text-white">${formatAUD(order.total)} AUD</span>
+                      <select
+                        onchange="updateOrderStatus('${order.orderNumber}', this.value)"
+                        class="bg-obsidian border border-white/20 rounded-xl px-3 py-2 text-xs font-semibold text-white"
+                      >
+                        ${['Processing', 'Shipped', 'Delivered', 'Cancelled'].map(st => `
+                          <option value="${st}" ${order.status === st ? 'selected' : ''}>${st}</option>
+                        `).join('')}
+                      </select>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap gap-3">
+                    ${order.items.map(i => `
+                      <div class="px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-xs text-slate-300">
+                        <strong class="text-white">${i.qty}×</strong> ${i.name} (${i.color}, ${i.size})
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <!-- TAB 3: DISCOUNTS & PROMOS -->
+          ${state.adminTab === 'discounts' ? `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <form onsubmit="createAdminDiscount(event)" class="lg:col-span-5 glass-card rounded-3xl p-6 space-y-4">
+                <h2 class="font-display text-lg font-bold text-white">Create Promo Code</h2>
+                <div>
+                  <label class="block text-xs text-slate-400 mb-1">Code Name *</label>
+                  <input id="disc-code" required placeholder="e.g. VIP25" class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white uppercase" />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs text-slate-400 mb-1">Discount Type</label>
+                    <select id="disc-type" class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white">
+                      <option value="percent">Percentage (%)</option>
+                      <option value="fixed">Fixed AUD ($)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs text-slate-400 mb-1">Value *</label>
+                    <input id="disc-val" required type="number" min="1" placeholder="15" class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white" />
+                  </div>
+                </div>
+                <button type="submit" class="w-full silver-btn py-3 rounded-xl text-xs font-bold uppercase tracking-wider">Create Code</button>
+              </form>
+
+              <div class="lg:col-span-7 space-y-3">
+                ${state.discounts.map((d, idx) => `
+                  <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+                    <div>
+                      <span class="font-mono font-bold text-sm text-white">${d.code}</span>
+                      <p class="text-xs text-slate-400">${d.type === 'percent' ? `${d.value}% Off` : `$${d.value} AUD Off`}</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <button onclick="state.discounts[${idx}].active = !state.discounts[${idx}].active; saveState(); renderApp()" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${d.active ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/5 text-slate-400'}">
+                        ${d.active ? 'Active' : 'Paused'}
+                      </button>
+                      <button onclick="state.discounts.splice(${idx}, 1); saveState(); renderApp()" class="text-xs text-rose-400 hover:underline">Remove</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function handleAdminImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const imgInput = document.getElementById('adm-image');
+        if (imgInput) imgInput.value = e.target.result;
+        showToast('Image loaded into product form', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveAdminProduct(e) {
+      e.preventDefault();
+      const name = document.getElementById('adm-name').value.trim();
+      const brand = document.getElementById('adm-brand').value.trim();
+      const category = document.getElementById('adm-category').value;
+      const price = parseFloat(document.getElementById('adm-price').value);
+      const stock = parseInt(document.getElementById('adm-stock').value, 10);
+      const image = document.getElementById('adm-image').value.trim();
+      const colors = document.getElementById('adm-colors').value.split(',').map(s => s.trim()).filter(Boolean);
+      const sizes = document.getElementById('adm-sizes').value.split(',').map(s => s.trim()).filter(Boolean);
+      const description = document.getElementById('adm-desc').value.trim();
+
+      if (state.editingProductId) {
+        const prod = state.products.find(p => p.id === state.editingProductId);
+        if (prod) {
+          Object.assign(prod, { name, brand, category, price, stock, image, colors, sizes, description });
+        }
+        state.editingProductId = null;
+        showToast('Product updated successfully', 'success');
+      } else {
+        state.products.unshift({
+          id: 'vnt-' + Date.now(),
+          name,
+          brand,
+          category,
+          price,
+          stock,
+          featured: true,
+          bestSeller: false,
+          isNew: true,
+          rating: 5.0,
+          reviewCount: 1,
+          image,
+          colors,
+          sizes,
+          description,
+          specs: { 'Inspection': 'VANTRO Quality Verified', 'Currency': 'AUD ($)' },
+          reviews: []
+        });
+        showToast('New product published to storefront!', 'success');
+      }
+
+      saveState();
+      renderApp();
+    }
+
+    function quickAdjustStock(id, delta) {
+      const p = state.products.find(prod => prod.id === id);
+      if (p) {
+        p.stock = Math.max(0, p.stock + delta);
+        saveState();
+        renderApp();
+      }
+    }
+
+    function deleteAdminProduct(id) {
+      state.products = state.products.filter(p => p.id !== id);
+      saveState();
+      showToast('Product removed from catalog', 'info');
+      renderApp();
+    }
+
+    function updateOrderStatus(orderNumber, newStatus) {
+      const order = state.orders.find(o => o.orderNumber === orderNumber);
+      if (order) {
+        order.status = newStatus;
+        saveState();
+        showToast(`Order ${orderNumber} updated to ${newStatus}`, 'success');
+        renderApp();
+      }
+    }
+
+    function createAdminDiscount(e) {
+      e.preventDefault();
+      const code = document.getElementById('disc-code').value.trim().toUpperCase();
+      const type = document.getElementById('disc-type').value;
+      const value = parseFloat(document.getElementById('disc-val').value);
+      state.discounts.push({ code, type, value, active: true });
+      saveState();
+      showToast(`Discount code ${code} created`, 'success');
+      renderApp();
+    }
+
+    function resetDemoCatalog() {
+      state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      state.discounts = JSON.parse(JSON.stringify(DEFAULT_DISCOUNTS));
+      saveState();
+      showToast('Demo catalog restored to defaults', 'info');
+      renderApp();
+    }
+
+    // =========================================================================
+    // 8. CLIENT SERVICES MODAL & NEWSLETTER
+    // =========================================================================
+    const INFO_CONTENT = {
+      about: {
+        title: 'About VANTRO Australia',
+        html: `<p><strong>VANTRO</strong> is a sample storefront concept created to demonstrate a product catalog and shopping flow. It is not currently an operating retailer.</p><p>The listings, prices, stock, and service details are illustrative. Product source links are provided where available; no items are offered for sale through this demo.</p>`
+      },
+      shipping: {
+        title: 'Australian Shipping & Dispatch',
+        html: `<p>This demo does not take orders or dispatch products. The shipping choices and totals are simulated examples only.</p>`
+      },
+      returns: {
+        title: 'Returns & Quality Guarantee',
+        html: `<p>There are no sales, deliveries, or returns through this demo storefront.</p><p>No product inspection or fulfilment is performed by this demo.</p>`
+      },
+      faq: {
+        title: 'Frequently Asked Questions',
+        html: `<p><strong>What currency are prices listed in?</strong><br/>Sample prices are displayed in Australian Dollars (AUD) for demonstration purposes; no payment is processed.</p><p><strong>Are sample products live inventory?</strong><br/>Items marked <em>SAMPLE INVENTORY</em> demonstrate how VANTRO presents curated drops. You can test the full cart, promo codes, and checkout workflow.</p>`
+      },
+      privacy: {
+        title: 'Privacy & Payment Security',
+        html: `<p>This static prototype stores demo cart, wishlist, and order details in your browser's local storage. It has no payment integration or server checkout. Use fictional details only.</p>`
+      }
+    };
+
+    function openInfoModal(key) {
+      const data = INFO_CONTENT[key];
+      if (!data) return;
+      document.getElementById('info-modal-title').textContent = data.title;
+      document.getElementById('info-modal-body').innerHTML = data.html;
+      const modal = document.getElementById('info-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeInfoModal() {
+      const modal = document.getElementById('info-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleNewsletter(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Welcome to the VANTRO Vault. Check your inbox for private drop alerts.', 'success');
+    }
+
+    // =========================================================================
+    // 9. STARFIELD PARTICLE CANVAS FOR HERO
+    // =========================================================================
+    let starfieldAnimId = null;
+
+    function initHeroStarfield() {
+      if (starfieldAnimId) cancelAnimationFrame(starfieldAnimId);
+      const canvas = document.getElementById('hero-starfield');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      function resize() {
+        canvas.width = canvas.parentElement.offsetWidth;
+        canvas.height = canvas.parentElement.offsetHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const stars = Array.from({ length: 95 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.4 + 0.3,
+        alpha: Math.random() * 0.7 + 0.15,
+        speed: Math.random() * 0.18 + 0.04,
+        twinkle: Math.random() * 0.02
+      }));
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        stars.forEach(s => {
+          s.y -= s.speed;
+          if (s.y < 0) {
+            s.y = canvas.height;
+            s.x = Math.random() * canvas.width;
+          }
+          s.alpha += s.twinkle;
+          if (s.alpha > 0.85 || s.alpha < 0.15) s.twinkle *= -1;
+
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(226, 232, 240, ${s.alpha})`;
+          ctx.fill();
+        });
+        starfieldAnimId = requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    // =========================================================================
+    // 10. MAIN RENDER ORCHESTRATOR
+    // =========================================================================
+    function renderApp() {
+      const main = document.getElementById('app-main');
+      const { page, param } = state.route;
+
+      // Highlight active nav link
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const navKey = link.getAttribute('data-nav');
+        const isActive = (page === navKey) || (page === 'category' && param === navKey);
+        link.classList.toggle('text-white', isActive);
+        link.classList.toggle('border-b', isActive);
+        link.classList.toggle('border-white', isActive);
+      });
+
+      if (page === 'home') {
+        main.innerHTML = renderHomePage();
+        initHeroStarfield();
+        startDropCountdown();
+      } else if (page === 'shop' || page === 'category') {
+        main.innerHTML = renderCatalogPage();
+      } else if (page === 'product') {
+        main.innerHTML = renderProductDetailPage(param);
+      } else if (page === 'cart') {
+        main.innerHTML = renderCartPage();
+      } else if (page === 'checkout') {
+        main.innerHTML = renderCheckoutPage();
+      } else if (page === 'confirmation') {
+        main.innerHTML = renderConfirmationPage();
+      } else if (page === 'admin') {
+        main.innerHTML = renderAdminPage();
+      }
+
+      updateHeaderBadges();
+    }
+
+    window.onload = function() {
+      renderApp();
+    };
+  </script>
+</body>
+</html>
