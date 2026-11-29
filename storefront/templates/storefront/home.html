@@ -482,8 +482,10 @@
       valentinoIntense: '{% static "storefront/images/valentino-born-in-roma-intense-100ml.png" %}',
       valentinoGreen: '{% static "storefront/images/valentino-green-stravaganza-100ml.png" %}',
       oneMillionBottle: '{% static "storefront/images/rabanne-1-million.jpg" %}',
-      monclerPiece: '{% static "storefront/images/moncler-beanie.jpg" %}',
-      monclerCrest: '{% static "storefront/images/moncler-beanie.jpg" %}',
+      monclerBlue: '{% static "storefront/images/moncler-beanie-blue.png" %}',
+      monclerBlack: '{% static "storefront/images/moncler-beanie-black.png" %}',
+      monclerWhite: '{% static "storefront/images/moncler-beanie-white.png" %}',
+      monclerPiece: '{% static "storefront/images/moncler-beanie-blue.png" %}',
       essentialsFog: '{% static "storefront/images/essentials-hoodie.jpg" %}',
       essentialsAlt: '{% static "storefront/images/essentials-hoodie.jpg" %}',
       sp5derHoodie: '{% static "storefront/images/sp5der-hoodie-black.webp" %}',
@@ -531,7 +533,7 @@
       {
         id: 'ACCESSORIES',
         title: 'ACCESSORIES',
-        subtitle: 'Prada sunglasses ($110) & Moncler beanies ($259.99).',
+        subtitle: 'Prada sunglasses ($110) & Moncler beanies ($175).',
         image: REAL_PHOTOS.pradaGlasses
       },
       {
@@ -633,9 +635,9 @@
       {
         productId: 'vnt-moncler-beanie',
         badge: 'HEADWEAR',
-        title: 'Moncler Virgin Wool Beanie',
-        priceLabel: '$259.99 AUD',
-        subtitle: 'Ribbed Knit with Signature Crest',
+        title: 'Moncler Ribbed Beanie',
+        priceLabel: '$175.00 AUD',
+        subtitle: 'Blue, Black & White · One Size',
         category: 'ACCESSORIES',
         image: REAL_PHOTOS.monclerPiece
       },
@@ -658,7 +660,7 @@
       'vnt-valentino-intense': { label: 'Provided product photo', url: REAL_PHOTOS.valentinoIntense },
       'vnt-valentino-green-stravaganza': { label: 'Provided product photo', url: REAL_PHOTOS.valentinoGreen },
       'vnt-1-million': { label: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:2023_Woda_toaletowa_Paco_Rabanne_1_Million.jpg' },
-      'vnt-moncler-beanie': { label: 'Mytheresa product reference', url: 'https://www.mytheresa.com/au/en/women/moncler-logo-virgin-wool-beanie-white-p01200753' },
+      'vnt-moncler-beanie': { label: 'Provided colour photos', url: REAL_PHOTOS.monclerBlue },
       'vnt-essentials-hoodie': { label: 'Fear of God product reference', url: 'https://fearofgod.com/products/essentials-classic-hoodie-192ho256862f-smoke-grey' },
       'vnt-sp5der-hoodie': { label: 'Photo reference', url: 'https://sp5der-official.com/collections/hoodies' },
       'vnt-cherry-blossom-tee': { label: 'Provided product photos', url: REAL_PHOTOS.cherryBlossomTeeBlack },
@@ -871,34 +873,33 @@
       },
       {
         id: 'vnt-moncler-beanie',
-        name: 'Moncler Ribbed Virgin Wool Beanie',
+        name: 'Moncler Ribbed Beanie',
         brand: 'Moncler',
         category: 'ACCESSORIES',
-        price: 259.99,
+        price: 175.00,
         stock: 9,
         featured: true,
         bestSeller: false,
         isNew: true,
         rating: 4.9,
         reviewCount: 27,
-        image: REAL_PHOTOS.monclerPiece,
-        gallery: [
-          REAL_PHOTOS.monclerPiece,
-          REAL_PHOTOS.monclerCrest
-        ],
-        colors: ['Jet Black', 'Heather Grey', 'Midnight Navy', 'Off-White Cream'],
-        sizes: ['One Size (Standard Adult)', 'Snug Fitted'],
-        description: 'Crafted from pure heavyweight ribbed virgin wool with a turned-up cuff and signature woven felt Moncler crest patch on the front.',
-        specs: {
-          'Material': '100% Virgin Brioche-Knit Wool',
-          'Crest': 'Signature Felt Appliqué Patch',
-          'Care': 'Hand Wash Cold / Dry Flat',
-          'Season': 'All-Weather Alpine & Streetwear'
+        image: REAL_PHOTOS.monclerBlue,
+        gallery: [REAL_PHOTOS.monclerBlue, REAL_PHOTOS.monclerBlack, REAL_PHOTOS.monclerWhite],
+        colors: ['Blue', 'Black', 'White'],
+        variantImages: {
+          Blue: REAL_PHOTOS.monclerBlue,
+          Black: REAL_PHOTOS.monclerBlack,
+          White: REAL_PHOTOS.monclerWhite
         },
-        reviews: [
-          { user: 'Declan Shaw (Melbourne, VIC)', rating: 5, comment: 'Super thick knit and sits properly without stretching out. Essential for Melbourne winter.' },
-          { user: 'Isabella Rossi (Sydney, NSW)', rating: 5, comment: 'The Jet Black wool quality is plush and soft, zero itchiness.' }
-        ]
+        sizes: [],
+        description: 'Ribbed knit beanie with a signature crest patch. Available in Blue, Black, and White at $175.00 AUD each. One size.',
+        specs: {
+          'Price': '$175.00 AUD each',
+          'Color options': 'Blue, Black, White',
+          'Size': 'One size',
+          'Detail': 'Ribbed knit with signature crest patch'
+        },
+        reviews: []
       },
       {
         id: 'vnt-essentials-hoodie',
@@ -1181,6 +1182,46 @@
       editingProductId: null,
       lastOrder: null
     };
+
+    // Refresh the Moncler beanie colours, photos, and price in saved catalogs.
+    const monclerProduct = DEFAULT_PRODUCTS.find(product => product.id === 'vnt-moncler-beanie');
+    if (monclerProduct) {
+      const savedMonclerProduct = state.products.find(product => product.id === monclerProduct.id);
+      if (savedMonclerProduct) {
+        Object.assign(savedMonclerProduct, JSON.parse(JSON.stringify(monclerProduct)));
+      } else {
+        state.products.push(JSON.parse(JSON.stringify(monclerProduct)));
+      }
+      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
+
+      const oldMonclerCartItems = state.cart.filter(item => item.productId === monclerProduct.id);
+      if (oldMonclerCartItems.length > 0) {
+        const quantitiesByColor = new Map();
+        oldMonclerCartItems.forEach(item => {
+          const previousColor = String(item.color || '').toLowerCase();
+          const color = previousColor.includes('black') ? 'Black'
+            : (previousColor.includes('blue') || previousColor.includes('navy')) ? 'Blue' : 'White';
+          quantitiesByColor.set(color, (quantitiesByColor.get(color) || 0) + item.qty);
+        });
+        state.cart = state.cart.filter(item => item.productId !== monclerProduct.id);
+        let remainingStock = monclerProduct.stock;
+        quantitiesByColor.forEach((requestedQuantity, color) => {
+          const quantity = Math.min(remainingStock, requestedQuantity);
+          if (quantity > 0) {
+            state.cart.push({
+              key: `${monclerProduct.id}__${color}__Standard`,
+              productId: monclerProduct.id,
+              qty: quantity,
+              color,
+              size: 'Standard',
+              unitPrice: monclerProduct.price
+            });
+            remainingStock -= quantity;
+          }
+        });
+        localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart));
+      }
+    }
 
     // Refresh the Valentino fragrances and add the two new Born in Roma products.
     const valentinoProducts = DEFAULT_PRODUCTS.filter(product => product.id === 'vnt-valentino-cologne'
@@ -2080,7 +2121,7 @@
                 <div class="relative z-10">
                   <span class="text-[10px] font-bold uppercase tracking-widest text-sky-300">DESIGNER ACCESSORIES</span>
                   <h3 class="font-display font-bold text-xl text-white mt-1">Prada Eyewear & Moncler</h3>
-                  <p class="text-xs text-slate-300 mt-1">Prada Symbole Glasses ($110) & Moncler Beanie ($259.99).</p>
+                  <p class="text-xs text-slate-300 mt-1">Prada Symbole Glasses ($110) & Moncler Beanie ($175).</p>
                 </div>
               </div>
 
