@@ -716,7 +716,7 @@
           REAL_PHOTOS.pradaGlassesAlt
         ],
         colors: ['Black · product shown in reference'],
-        sizes: ['Standard Fit (52mm)', 'Wide Fit (55mm)'],
+        sizes: [],
         description: 'Bold geometric acetate frames featuring faceted temples, dark UV400 tinted lenses, and iconic plaque detailing.',
         specs: {
           'Frame Material': 'High-Density Italian Acetate',
@@ -1140,9 +1140,31 @@
     if (pradaProduct) {
       Object.assign(pradaProduct, {
         image: REAL_PHOTOS.pradaGlasses,
-        gallery: [REAL_PHOTOS.pradaGlasses, REAL_PHOTOS.pradaGlassesAlt]
+        gallery: [REAL_PHOTOS.pradaGlasses, REAL_PHOTOS.pradaGlassesAlt],
+        sizes: []
       });
       localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
+
+      const pradaCartItems = state.cart.filter(item => item.productId === pradaProduct.id);
+      if (pradaCartItems.length > 0) {
+        const quantity = Math.min(
+          pradaProduct.stock,
+          pradaCartItems.reduce((total, item) => total + item.qty, 0)
+        );
+        const color = (pradaProduct.colors && pradaProduct.colors[0]) || 'Standard';
+        state.cart = state.cart.filter(item => item.productId !== pradaProduct.id);
+        if (quantity > 0) {
+          state.cart.push({
+            key: `${pradaProduct.id}__${color}__Standard`,
+            productId: pradaProduct.id,
+            qty: quantity,
+            color,
+            size: 'Standard',
+            unitPrice: Number(pradaProduct.price)
+          });
+        }
+        localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart));
+      }
     }
 
     // Keep the revised SP5DER colour choices and photos for existing browsers too.
