@@ -484,7 +484,10 @@
       monclerCrest: '{% static "storefront/images/moncler-beanie.jpg" %}',
       essentialsFog: '{% static "storefront/images/essentials-hoodie.jpg" %}',
       essentialsAlt: '{% static "storefront/images/essentials-hoodie.jpg" %}',
-      sp5derHoodie: '{% static "storefront/images/sp5der-hoodie.jpg" %}',
+      sp5derHoodie: '{% static "storefront/images/sp5der-hoodie-black.webp" %}',
+      sp5derHoodieBlue: '{% static "storefront/images/sp5der-hoodie-blue.webp" %}',
+      sp5derHoodieRed: '{% static "storefront/images/sp5der-hoodie-red.webp" %}',
+      sp5derHoodieGrey: '{% static "storefront/images/sp5der-hoodie-grey.webp" %}',
       af1White: '{% static "storefront/images/air-force-1.jpg" %}',
       af1Flax: '{% static "storefront/images/air-force-1.jpg" %}',
       af1Unsplash: '{% static "storefront/images/air-force-1.jpg" %}',
@@ -865,9 +868,18 @@
         reviewCount: 53,
         image: REAL_PHOTOS.sp5derHoodie,
         gallery: [
-          REAL_PHOTOS.sp5derHoodie
+          REAL_PHOTOS.sp5derHoodie,
+          REAL_PHOTOS.sp5derHoodieBlue,
+          REAL_PHOTOS.sp5derHoodieRed,
+          REAL_PHOTOS.sp5derHoodieGrey
         ],
-        colors: ['P*NK Black', 'Acai Purple', 'Slate Grey', 'Sky Blue'],
+        colors: ['Black', 'Blue', 'Red', 'Grey'],
+        variantImages: {
+          Black: REAL_PHOTOS.sp5derHoodie,
+          Blue: REAL_PHOTOS.sp5derHoodieBlue,
+          Red: REAL_PHOTOS.sp5derHoodieRed,
+          Grey: REAL_PHOTOS.sp5derHoodieGrey
+        },
         sizes: ['XS', 'S', 'M', 'L', 'XL'],
         description: 'Statement heavyweight street hoodie showcasing high-density puff-print web graphics, rhinestone star accents, and vintage washed cotton fleece.',
         specs: {
@@ -1001,6 +1013,28 @@
       editingProductId: null,
       lastOrder: null
     };
+
+    // Keep the revised SP5DER colour choices and photos for existing browsers too.
+    const sp5derProduct = state.products.find(product => product.id === 'vnt-sp5der-hoodie');
+    if (sp5derProduct) {
+      Object.assign(sp5derProduct, {
+        image: REAL_PHOTOS.sp5derHoodie,
+        gallery: [
+          REAL_PHOTOS.sp5derHoodie,
+          REAL_PHOTOS.sp5derHoodieBlue,
+          REAL_PHOTOS.sp5derHoodieRed,
+          REAL_PHOTOS.sp5derHoodieGrey
+        ],
+        colors: ['Black', 'Blue', 'Red', 'Grey'],
+        variantImages: {
+          Black: REAL_PHOTOS.sp5derHoodie,
+          Blue: REAL_PHOTOS.sp5derHoodieBlue,
+          Red: REAL_PHOTOS.sp5derHoodieRed,
+          Grey: REAL_PHOTOS.sp5derHoodieGrey
+        }
+      });
+      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
+    }
 
     function getUnitPrice(product, selectedSize) {
       if (!product) return 0;
