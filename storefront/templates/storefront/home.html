@@ -1619,7 +1619,7 @@
                           class="p-1.5 rounded-xl border text-left transition ${i === (heroSpotlightIdx % heroItems.length) ? 'bg-white/15 border-white shadow-glow' : 'bg-obsidian/70 border-white/10 opacity-65 hover:opacity-100'}"
                         >
                           <img src="${item.image}" alt="${item.name.replace(/"/g, '&quot;')}" class="w-full aspect-square object-cover rounded-lg mb-1" />
-                          <p class="text-[10px] font-semibold text-white truncate">${item.brand.split(' ')[0]}</p>
+                          <p class="text-[10px] font-semibold text-white truncate" title="${item.brand}">${item.brand}</p>
                           <p class="text-[9px] text-slate-400 font-mono">${formatAUD(item.price)}</p>
                         </button>
                       `).join('')}
