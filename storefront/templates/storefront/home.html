@@ -478,7 +478,9 @@
       jpgLeMaleElixir: '{% static "storefront/images/jpg-le-male-elixir.jpg" %}',
       jpgLeMaleNoir: '{% static "storefront/images/jpg-ultra-male.webp" %}',
       jpgClassique: '{% static "storefront/images/jpg-ultra-male.webp" %}',
-      valentinoBottle: '{% static "storefront/images/valentino-coral-fantasy.jpg" %}',
+      valentinoBottle: '{% static "storefront/images/valentino-coral-fantasy-100ml.png" %}',
+      valentinoIntense: '{% static "storefront/images/valentino-born-in-roma-intense-100ml.png" %}',
+      valentinoGreen: '{% static "storefront/images/valentino-green-stravaganza-100ml.png" %}',
       oneMillionBottle: '{% static "storefront/images/rabanne-1-million.jpg" %}',
       monclerPiece: '{% static "storefront/images/moncler-beanie.jpg" %}',
       monclerCrest: '{% static "storefront/images/moncler-beanie.jpg" %}',
@@ -517,7 +519,7 @@
       {
         id: 'FRAGRANCES',
         title: 'FRAGRANCES',
-        subtitle: 'Jean Paul Gaultier ($110), Valentino ($80) & 1 Million ($74.99).',
+        subtitle: 'Jean Paul Gaultier ($110), Valentino ($125–$190) & 1 Million ($74.99).',
         image: REAL_PHOTOS.jpgUltraMale
       },
       {
@@ -653,6 +655,8 @@
       'vnt-prada-glasses': { label: 'Prada product reference', url: 'https://www.prada.com/gb/en/p/prada-symbole-sunglasses/SPR27Z_E16K_FE08Z_C_054' },
       'vnt-jpg-fragrance': { label: 'Jean Paul Gaultier fragrance reference', url: 'https://www.jeanpaulgaultier.com/ww/en/fragrances' },
       'vnt-valentino-cologne': { label: 'Valentino Beauty product reference', url: 'https://www.valentino-beauty.us/' },
+      'vnt-valentino-intense': { label: 'Provided product photo', url: REAL_PHOTOS.valentinoIntense },
+      'vnt-valentino-green-stravaganza': { label: 'Provided product photo', url: REAL_PHOTOS.valentinoGreen },
       'vnt-1-million': { label: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:2023_Woda_toaletowa_Paco_Rabanne_1_Million.jpg' },
       'vnt-moncler-beanie': { label: 'Mytheresa product reference', url: 'https://www.mytheresa.com/au/en/women/moncler-logo-virgin-wool-beanie-white-p01200753' },
       'vnt-essentials-hoodie': { label: 'Fear of God product reference', url: 'https://fearofgod.com/products/essentials-classic-hoodie-192ho256862f-smoke-grey' },
@@ -768,7 +772,7 @@
         name: 'Valentino Born in Roma Coral Fantasy',
         brand: 'Valentino',
         category: 'FRAGRANCES',
-        price: 80.00,
+        price: 135.00,
         stock: 20,
         featured: true,
         bestSeller: true,
@@ -776,22 +780,65 @@
         rating: 4.9,
         reviewCount: 61,
         image: REAL_PHOTOS.valentinoBottle,
-        gallery: [
-          REAL_PHOTOS.valentinoBottle
-        ],
-        colors: ['Coral Fantasy · sample option'],
-        sizes: ['100mL Bottle', '50mL Bottle'],
-        description: 'Modern Roman street-luxury colognes housed in signature rockstud bottles. Available in smoky vanilla Uomo Intense, crisp red-apple Coral Fantasy, and spiced gingerbread Yellow Dream.',
+        gallery: [REAL_PHOTOS.valentinoBottle],
+        colors: [],
+        sizes: [],
+        description: 'Valentino Uomo Born in Roma Coral Fantasy Eau de Toilette, presented in the signature studded bottle. 100mL bottle.',
         specs: {
+          'Size': '100mL',
+          'Price': '$135.00 AUD',
           'Bottle Design': 'Signature Valentino Rockstud Glass',
-          'Profile': 'Aromatic Woody / Amber / Fresh Spice',
+          'Profile': 'Red Apple, Sage & Tobacco',
           'Atomizer': 'Fine-Mist Pressurized Spray',
           'Occasion': 'All-Season Day & Night Wear'
         },
-        reviews: [
-          { user: 'Lucas Bennett (Sydney, NSW)', rating: 5, comment: 'Coral Fantasy is easily my top daily scent right now. Fresh, sweet, and super versatile.' },
-          { user: 'Mason Wright (Melbourne, VIC)', rating: 5, comment: 'Uomo Intense for $80 is unbeatable value. Box arrived spotless.' }
-        ]
+        reviews: []
+      },
+      {
+        id: 'vnt-valentino-intense',
+        name: 'Valentino Born in Roma Intense',
+        brand: 'Valentino',
+        category: 'FRAGRANCES',
+        price: 190.00,
+        stock: 20,
+        featured: true,
+        bestSeller: false,
+        isNew: true,
+        image: REAL_PHOTOS.valentinoIntense,
+        gallery: [REAL_PHOTOS.valentinoIntense],
+        colors: [],
+        sizes: [],
+        description: 'Valentino Uomo Born in Roma Intense Eau de Parfum, in a signature studded bottle. 100mL bottle.',
+        specs: {
+          'Size': '100mL',
+          'Price': '$190.00 AUD',
+          'Bottle Design': 'Signature Valentino Rockstud Glass',
+          'Profile': 'Vanilla, Lavender & Vetiver'
+        },
+        reviews: []
+      },
+      {
+        id: 'vnt-valentino-green-stravaganza',
+        name: 'Valentino Born in Roma Green Stravaganza',
+        brand: 'Valentino',
+        category: 'FRAGRANCES',
+        price: 125.00,
+        stock: 20,
+        featured: true,
+        bestSeller: false,
+        isNew: true,
+        image: REAL_PHOTOS.valentinoGreen,
+        gallery: [REAL_PHOTOS.valentinoGreen],
+        colors: [],
+        sizes: [],
+        description: 'Valentino Uomo Born in Roma Green Stravaganza Eau de Toilette, in a signature studded bottle. 100mL bottle.',
+        specs: {
+          'Size': '100mL',
+          'Price': '$125.00 AUD',
+          'Bottle Design': 'Signature Valentino Rockstud Glass',
+          'Profile': 'Calabrian Bergamot & Coffee Accord'
+        },
+        reviews: []
       },
       {
         id: 'vnt-1-million',
@@ -1134,6 +1181,38 @@
       editingProductId: null,
       lastOrder: null
     };
+
+    // Refresh the Valentino fragrances and add the two new Born in Roma products.
+    const valentinoProducts = DEFAULT_PRODUCTS.filter(product => product.id === 'vnt-valentino-cologne'
+      || product.id === 'vnt-valentino-intense'
+      || product.id === 'vnt-valentino-green-stravaganza');
+    valentinoProducts.forEach(defaultProduct => {
+      const savedProduct = state.products.find(product => product.id === defaultProduct.id);
+      if (savedProduct) {
+        Object.assign(savedProduct, JSON.parse(JSON.stringify(defaultProduct)));
+      } else {
+        state.products.push(JSON.parse(JSON.stringify(defaultProduct)));
+      }
+    });
+    localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
+
+    const oldValentinoCartItems = state.cart.filter(item => item.productId === 'vnt-valentino-cologne');
+    if (oldValentinoCartItems.length > 0) {
+      const coralFantasy = valentinoProducts.find(product => product.id === 'vnt-valentino-cologne');
+      const quantity = Math.min(coralFantasy.stock, oldValentinoCartItems.reduce((total, item) => total + item.qty, 0));
+      state.cart = state.cart.filter(item => item.productId !== coralFantasy.id);
+      if (quantity > 0) {
+        state.cart.push({
+          key: `${coralFantasy.id}__Standard__Standard`,
+          productId: coralFantasy.id,
+          qty: quantity,
+          color: 'Standard',
+          size: 'Standard',
+          unitPrice: coralFantasy.price
+        });
+      }
+      localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart));
+    }
 
     // Refresh the Prada glasses photo in browsers with a saved catalog.
     const pradaProduct = state.products.find(product => product.id === 'vnt-prada-glasses');
