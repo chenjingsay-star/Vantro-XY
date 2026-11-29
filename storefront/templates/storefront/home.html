@@ -493,6 +493,8 @@
       cherryBlossomTeeWhite: '{% static "storefront/images/japanese-cherry-blossom-tee-white-v2.webp" %}',
       midnightInkTeeWhite: '{% static "storefront/images/midnight-ink-graphic-tee-white-enhanced.png" %}',
       midnightInkTeeBlack: '{% static "storefront/images/midnight-ink-graphic-tee-black-enhanced.png" %}',
+      chromeCrossesTeeWhite: '{% static "storefront/images/chrome-crosses-tee-white-enhanced.png" %}',
+      chromeCrossesTeeBlack: '{% static "storefront/images/chrome-crosses-tee-black-enhanced.png" %}',
       af1White: '{% static "storefront/images/air-force-1.jpg" %}',
       af1Flax: '{% static "storefront/images/air-force-1.jpg" %}',
       af1Unsplash: '{% static "storefront/images/air-force-1.jpg" %}',
@@ -600,6 +602,15 @@
         image: REAL_PHOTOS.midnightInkTeeWhite
       },
       {
+        productId: 'vnt-chrome-crosses-tee',
+        badge: 'APPAREL',
+        title: 'Chrome & Crosses Tee',
+        priceLabel: '$249.99 AUD',
+        subtitle: 'White & Black cross graphic T-shirt · S–XL',
+        category: 'CLOTHING',
+        image: REAL_PHOTOS.chromeCrossesTeeWhite
+      },
+      {
         productId: 'vnt-jpg-fragrance',
         badge: 'FRAGRANCES',
         title: 'Jean Paul Gaultier',
@@ -648,6 +659,7 @@
       'vnt-sp5der-hoodie': { label: 'Photo reference', url: 'https://sp5der-official.com/collections/hoodies' },
       'vnt-cherry-blossom-tee': { label: 'Provided product photos', url: REAL_PHOTOS.cherryBlossomTeeBlack },
       'vnt-midnight-ink-tee': { label: 'Provided product photos', url: REAL_PHOTOS.midnightInkTeeWhite },
+      'vnt-chrome-crosses-tee': { label: 'Provided product photos', url: REAL_PHOTOS.chromeCrossesTeeWhite },
       'vnt-air-force-1': { label: 'Nike product reference', url: 'https://www.nike.com/gb/t/air-force-1-07-mens-shoes-n8juM1H2/CW2288-111' },
       'vnt-comfort-slides': { label: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:2023_Klapki_Adidas_Yeezy_Slide_(2).jpg' }
     };
@@ -981,6 +993,34 @@
         reviews: []
       },
       {
+        id: 'vnt-chrome-crosses-tee',
+        name: 'Chrome & Crosses Tee',
+        brand: 'VANTRO STREETWEAR',
+        category: 'CLOTHING',
+        price: 249.99,
+        stock: 24,
+        featured: true,
+        bestSeller: false,
+        isNew: true,
+        rating: null,
+        reviewCount: 0,
+        image: REAL_PHOTOS.chromeCrossesTeeWhite,
+        gallery: [REAL_PHOTOS.chromeCrossesTeeWhite, REAL_PHOTOS.chromeCrossesTeeBlack],
+        colors: ['White', 'Black'],
+        variantImages: {
+          White: REAL_PHOTOS.chromeCrossesTeeWhite,
+          Black: REAL_PHOTOS.chromeCrossesTeeBlack
+        },
+        sizes: ['S', 'M', 'L', 'XL'],
+        description: 'Short-sleeve crewneck T-shirt featuring ornate cross graphics. Choose White or Black to preview the matching product photo.',
+        specs: {
+          'Style': 'Short-sleeve crewneck T-shirt',
+          'Colour options': 'White, Black',
+          'Design': 'Ornate cross graphics'
+        },
+        reviews: []
+      },
+      {
         id: 'vnt-air-force-1',
         name: "Air Force 1 '07 Low — All Colour Variants",
         brand: 'Nike Sportswear',
@@ -1209,6 +1249,13 @@
       } else {
         state.products.push(JSON.parse(JSON.stringify(midnightInkTee)));
       }
+      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
+    }
+
+    // Add Chrome & Crosses Tee to catalogs already saved in visitors' browsers.
+    const chromeCrossesTee = DEFAULT_PRODUCTS.find(product => product.id === 'vnt-chrome-crosses-tee');
+    if (chromeCrossesTee && !state.products.some(product => product.id === chromeCrossesTee.id)) {
+      state.products.push(JSON.parse(JSON.stringify(chromeCrossesTee)));
       localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
     }
 
