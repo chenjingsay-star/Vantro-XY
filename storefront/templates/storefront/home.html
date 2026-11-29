@@ -491,8 +491,8 @@
       cherryBlossomTeeBlack: '{% static "storefront/images/japanese-cherry-blossom-tee-black.webp" %}',
       cherryBlossomTeeBeige: '{% static "storefront/images/japanese-cherry-blossom-tee-beige-v2.webp" %}',
       cherryBlossomTeeWhite: '{% static "storefront/images/japanese-cherry-blossom-tee-white-v2.webp" %}',
-      midnightInkTeeWhite: '{% static "storefront/images/midnight-ink-graphic-tee-white.jpg" %}',
-      midnightInkTeeBlack: '{% static "storefront/images/midnight-ink-graphic-tee-black.jpg" %}',
+      midnightInkTeeWhite: '{% static "storefront/images/midnight-ink-graphic-tee-white-enhanced.png" %}',
+      midnightInkTeeBlack: '{% static "storefront/images/midnight-ink-graphic-tee-black-enhanced.png" %}',
       af1White: '{% static "storefront/images/air-force-1.jpg" %}',
       af1Flax: '{% static "storefront/images/air-force-1.jpg" %}',
       af1Unsplash: '{% static "storefront/images/air-force-1.jpg" %}',
@@ -1195,10 +1195,20 @@
       localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
     }
 
-    // Add the new Midnight Ink tee to catalogs already stored in visitors' browsers.
+    // Refresh the Midnight Ink tee photos in catalogs already stored in visitors' browsers.
     const midnightInkTee = DEFAULT_PRODUCTS.find(product => product.id === 'vnt-midnight-ink-tee');
-    if (midnightInkTee && !state.products.some(product => product.id === midnightInkTee.id)) {
-      state.products.push(JSON.parse(JSON.stringify(midnightInkTee)));
+    if (midnightInkTee) {
+      const savedMidnightInkTee = state.products.find(product => product.id === midnightInkTee.id);
+      if (savedMidnightInkTee) {
+        Object.assign(savedMidnightInkTee, {
+          image: midnightInkTee.image,
+          gallery: [...midnightInkTee.gallery],
+          colors: [...midnightInkTee.colors],
+          variantImages: { ...midnightInkTee.variantImages }
+        });
+      } else {
+        state.products.push(JSON.parse(JSON.stringify(midnightInkTee)));
+      }
       localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
     }
 
