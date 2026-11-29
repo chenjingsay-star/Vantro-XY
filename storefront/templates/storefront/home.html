@@ -467,9 +467,9 @@
     // 1. INITIAL PRODUCT CATALOG & CATEGORIES (REAL-WORLD ITEM PHOTOGRAPHY)
     // =========================================================================
     const REAL_PHOTOS = {
-      beatsFitPro: '{% static "storefront/images/beats-fit-pro.jpg" %}',
-      beatsFitProCase: '{% static "storefront/images/beats-fit-pro.jpg" %}',
-      beatsFitProEar: '{% static "storefront/images/beats-fit-pro.jpg" %}',
+      headphoneWhite: '{% static "storefront/images/bluetooth-headphone-white.webp" %}',
+      headphoneBlue: '{% static "storefront/images/bluetooth-headphone-blue.webp" %}',
+      headphoneBlack: '{% static "storefront/images/bluetooth-headphone-black.webp" %}',
       pradaGlasses: '{% static "storefront/images/prada-symbole.jpg" %}',
       pradaGlassesAlt: '{% static "storefront/images/prada-symbole.jpg" %}',
       jpgUltraMale: '{% static "storefront/images/jpg-ultra-male.webp" %}',
@@ -516,8 +516,8 @@
       {
         id: 'TECHNOLOGY',
         title: 'TECHNOLOGY',
-        subtitle: 'Beats Fit Pro wireless earphones ($150 AUD).',
-        image: REAL_PHOTOS.beatsFitPro
+        subtitle: 'Bluetooth headphones in white, blue & black ($150 AUD).',
+        image: REAL_PHOTOS.headphoneWhite
       },
       {
         id: 'ACCESSORIES',
@@ -606,16 +606,16 @@
       {
         productId: 'vnt-beats-kim',
         badge: 'AUDIO TECH',
-        title: 'Beats Fit Pro',
+        title: 'Bluetooth headphone wireless pro',
         priceLabel: '$150.00 AUD',
-        subtitle: 'Moon, Dune & Earth Wireless Earphones',
+        subtitle: 'Wireless over-ear headphones · White, Blue & Black',
         category: 'TECHNOLOGY',
-        image: REAL_PHOTOS.beatsFitPro
+        image: REAL_PHOTOS.headphoneWhite
       }
     ];
 
     const PHOTO_SOURCES = {
-      'vnt-beats-kim': { label: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:Beats_Fit_Pro_-_6.jpg' },
+      'vnt-beats-kim': { label: 'Provided product photos', url: '#' },
       'vnt-prada-glasses': { label: 'Prada product reference', url: 'https://www.prada.com/gb/en/p/prada-symbole-sunglasses/SPR27Z_E16K_FE08Z_C_054' },
       'vnt-jpg-fragrance': { label: 'Jean Paul Gaultier fragrance reference', url: 'https://www.jeanpaulgaultier.com/ww/en/fragrances' },
       'vnt-valentino-cologne': { label: 'Valentino Beauty product reference', url: 'https://www.valentino-beauty.us/' },
@@ -630,8 +630,8 @@
     const DEFAULT_PRODUCTS = [
       {
         id: 'vnt-beats-kim',
-        name: 'Beats Fit Pro Earphones',
-        brand: 'Beats by Dre',
+        name: 'Bluetooth headphone wireless pro',
+        brand: 'Bluetooth Audio',
         category: 'TECHNOLOGY',
         price: 150.00,
         stock: 18,
@@ -640,26 +640,26 @@
         isNew: true,
         rating: 4.9,
         reviewCount: 48,
-        image: REAL_PHOTOS.beatsFitPro,
+        image: REAL_PHOTOS.headphoneWhite,
         gallery: [
-          REAL_PHOTOS.beatsFitPro,
-          REAL_PHOTOS.beatsFitProCase,
-          REAL_PHOTOS.beatsFitProEar
+          REAL_PHOTOS.headphoneWhite,
+          REAL_PHOTOS.headphoneBlue,
+          REAL_PHOTOS.headphoneBlack
         ],
-        colors: ['Product shown in photo'],
-        sizes: ['Standard Fit (S/M/L Tips Included)', 'Secure Wingtip Fit'],
-        description: 'Minimalist neutral-toned Beats Fit Pro wireless earphones engineered with flexible secure-fit wingtips, Active Noise Cancellation, Transparency mode, and Spatial Audio.',
-        specs: {
-          'Noise Control': 'Active Noise Cancellation + Transparency',
-          'Battery Life': 'Up to 6 hrs (24 hrs with Pocket Case)',
-          'Chipset': 'Apple H1 Audio Chip (iOS & Android)',
-          'Included': '3 Silicone Ear Tip Sizes (S, M, L) + USB-C Cable'
+        colors: ['White', 'Blue', 'Black'],
+        variantImages: {
+          White: REAL_PHOTOS.headphoneWhite,
+          Blue: REAL_PHOTOS.headphoneBlue,
+          Black: REAL_PHOTOS.headphoneBlack
         },
-        reviews: [
-          { user: 'Chloe Nguyen (Sydney, NSW)', rating: 5, comment: 'The Dune shade matches everything and they never fall out during runs. Noise cancelling is super clean.' },
-          { user: 'Liam Henderson (Melbourne, VIC)', rating: 5, comment: 'Arrived in 2 days via AusPost Express. Bass hits hard and the case feels really sleek.' },
-          { user: 'Sienna Brooks (Gold Coast, QLD)', rating: 5, comment: 'Best gym earphones I have owned, way more secure than regular buds.' }
-        ]
+        sizes: [],
+        description: 'Wireless over-ear headphones available in white, blue, and black. Select a colour to preview its matching product photo.',
+        specs: {
+          'Style': 'Wireless over-ear headphones',
+          'Colour options': 'White, Blue, Black',
+          'Product photos': 'Each colour selection shows its matching photo'
+        },
+        reviews: []
       },
       {
         id: 'vnt-prada-glasses',
@@ -1032,6 +1032,38 @@
           Red: REAL_PHOTOS.sp5derHoodieRed,
           Grey: REAL_PHOTOS.sp5derHoodieGrey
         }
+      });
+      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
+    }
+
+    // Refresh the headphone listing for browsers with an older saved catalog.
+    const headphoneProduct = state.products.find(product => product.id === 'vnt-beats-kim');
+    if (headphoneProduct) {
+      Object.assign(headphoneProduct, {
+        name: 'Bluetooth headphone wireless pro',
+        brand: 'Bluetooth Audio',
+        image: REAL_PHOTOS.headphoneWhite,
+        gallery: [
+          REAL_PHOTOS.headphoneWhite,
+          REAL_PHOTOS.headphoneBlue,
+          REAL_PHOTOS.headphoneBlack
+        ],
+        colors: ['White', 'Blue', 'Black'],
+        variantImages: {
+          White: REAL_PHOTOS.headphoneWhite,
+          Blue: REAL_PHOTOS.headphoneBlue,
+          Black: REAL_PHOTOS.headphoneBlack
+        },
+        sizes: [],
+        description: 'Wireless over-ear headphones available in white, blue, and black. Select a colour to preview its matching product photo.',
+        specs: {
+          'Style': 'Wireless over-ear headphones',
+          'Colour options': 'White, Blue, Black',
+          'Product photos': 'Each colour selection shows its matching photo'
+        },
+        reviews: [],
+        reviewCount: 0,
+        rating: null
       });
       localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
     }
@@ -1445,7 +1477,7 @@
         {
           user: 'Sample customer',
           city: 'Sydney, NSW',
-          item: 'Beats Fit Pro — Dune',
+          item: 'Bluetooth headphone wireless pro — White',
           productId: 'vnt-beats-kim',
           quote: '“Sample testimonial removed from live display.”',
           image: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=700&q=80'
@@ -1492,7 +1524,7 @@
                   </h1>
 
                   <p class="text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
-                    Discover the products everyone wants. One destination. Everything trending—from <span class="text-white font-medium">Air Force 1s, SP5DER & Essentials</span> to <span class="text-white font-medium">Prada eyewear, JPG scents, and Beats X Kim</span>.
+                    Discover the products everyone wants. One destination. Everything trending—from <span class="text-white font-medium">Air Force 1s, SP5DER & Essentials</span> to <span class="text-white font-medium">Prada eyewear, JPG scents, and wireless headphones</span>.
                   </p>
 
                   <!-- Action Buttons -->
@@ -1724,15 +1756,15 @@
                 class="md:col-span-4 glass-card rounded-3xl overflow-hidden cursor-pointer group relative h-72 flex flex-col justify-end p-6"
               >
                 <img
-                  src="${REAL_PHOTOS.beatsFitPro}"
-                  alt="Beats X Kim Audio"
+                  src="${REAL_PHOTOS.headphoneWhite}"
+                  alt="Bluetooth headphone wireless pro"
                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-75"
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/50 to-transparent"></div>
                 <div class="relative z-10">
                   <span class="text-[10px] font-bold uppercase tracking-widest text-sky-300">PERSONAL AUDIO • $150</span>
-                  <h3 class="font-display font-bold text-xl text-white mt-1">Beats Fit Pro</h3>
-                  <p class="text-xs text-slate-300 mt-1">Moon, Dune & Earth neutral tones with Spatial Audio.</p>
+                  <h3 class="font-display font-bold text-xl text-white mt-1">Bluetooth headphone wireless pro</h3>
+                  <p class="text-xs text-slate-300 mt-1">Choose White, Blue, or Black.</p>
                 </div>
               </div>
             </div>
