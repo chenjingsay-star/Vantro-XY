@@ -489,8 +489,8 @@
       sp5derHoodieRed: '{% static "storefront/images/sp5der-hoodie-red.webp" %}',
       sp5derHoodieGrey: '{% static "storefront/images/sp5der-hoodie-grey.webp" %}',
       cherryBlossomTeeBlack: '{% static "storefront/images/japanese-cherry-blossom-tee-black.webp" %}',
-      cherryBlossomTeeBeige: '{% static "storefront/images/japanese-cherry-blossom-tee-beige.jpg" %}',
-      cherryBlossomTeeWhite: '{% static "storefront/images/japanese-cherry-blossom-tee-white.jpg" %}',
+      cherryBlossomTeeBeige: '{% static "storefront/images/japanese-cherry-blossom-tee-beige-v2.webp" %}',
+      cherryBlossomTeeWhite: '{% static "storefront/images/japanese-cherry-blossom-tee-white-v2.webp" %}',
       af1White: '{% static "storefront/images/air-force-1.jpg" %}',
       af1Flax: '{% static "storefront/images/air-force-1.jpg" %}',
       af1Unsplash: '{% static "storefront/images/air-force-1.jpg" %}',
@@ -1138,10 +1138,20 @@
       localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
     }
 
-    // Add this new clothing item to catalogs already saved in visitors' browsers.
+    // Keep the cherry blossom tee and its current colour photos in saved catalogs.
     const cherryBlossomTee = DEFAULT_PRODUCTS.find(product => product.id === 'vnt-cherry-blossom-tee');
-    if (cherryBlossomTee && !state.products.some(product => product.id === cherryBlossomTee.id)) {
-      state.products.push(JSON.parse(JSON.stringify(cherryBlossomTee)));
+    if (cherryBlossomTee) {
+      const savedCherryBlossomTee = state.products.find(product => product.id === cherryBlossomTee.id);
+      if (savedCherryBlossomTee) {
+        Object.assign(savedCherryBlossomTee, {
+          image: cherryBlossomTee.image,
+          gallery: [...cherryBlossomTee.gallery],
+          colors: [...cherryBlossomTee.colors],
+          variantImages: { ...cherryBlossomTee.variantImages }
+        });
+      } else {
+        state.products.push(JSON.parse(JSON.stringify(cherryBlossomTee)));
+      }
       localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
     }
 
