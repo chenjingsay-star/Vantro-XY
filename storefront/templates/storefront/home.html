@@ -470,8 +470,8 @@
       headphoneWhite: '{% static "storefront/images/bluetooth-headphone-white.webp" %}',
       headphoneBlue: '{% static "storefront/images/bluetooth-headphone-blue.webp" %}',
       headphoneBlack: '{% static "storefront/images/bluetooth-headphone-black.webp" %}',
-      pradaGlasses: '{% static "storefront/images/prada-symbole.jpg" %}',
-      pradaGlassesAlt: '{% static "storefront/images/prada-symbole.jpg" %}',
+      pradaGlasses: '{% static "storefront/images/prada-symbole-clean.png" %}',
+      pradaGlassesAlt: '{% static "storefront/images/prada-symbole-clean.png" %}',
       jpgUltraMale: '{% static "storefront/images/jpg-le-male-le-parfum.webp" %}',
       jpgLeBeau: '{% static "storefront/images/jpg-le-beau-le-parfum.webp" %}',
       jpgLeMaleLeParfum: '{% static "storefront/images/jpg-le-male-le-parfum.webp" %}',
@@ -1134,6 +1134,16 @@
       editingProductId: null,
       lastOrder: null
     };
+
+    // Refresh the Prada glasses photo in browsers with a saved catalog.
+    const pradaProduct = state.products.find(product => product.id === 'vnt-prada-glasses');
+    if (pradaProduct) {
+      Object.assign(pradaProduct, {
+        image: REAL_PHOTOS.pradaGlasses,
+        gallery: [REAL_PHOTOS.pradaGlasses, REAL_PHOTOS.pradaGlassesAlt]
+      });
+      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
+    }
 
     // Keep the revised SP5DER colour choices and photos for existing browsers too.
     const sp5derProduct = state.products.find(product => product.id === 'vnt-sp5der-hoodie');
