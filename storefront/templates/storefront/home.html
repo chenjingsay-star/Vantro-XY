@@ -491,6 +491,8 @@
       cherryBlossomTeeBlack: '{% static "storefront/images/japanese-cherry-blossom-tee-black.webp" %}',
       cherryBlossomTeeBeige: '{% static "storefront/images/japanese-cherry-blossom-tee-beige-v2.webp" %}',
       cherryBlossomTeeWhite: '{% static "storefront/images/japanese-cherry-blossom-tee-white-v2.webp" %}',
+      midnightInkTeeWhite: '{% static "storefront/images/midnight-ink-graphic-tee-white.jpg" %}',
+      midnightInkTeeBlack: '{% static "storefront/images/midnight-ink-graphic-tee-black.jpg" %}',
       af1White: '{% static "storefront/images/air-force-1.jpg" %}',
       af1Flax: '{% static "storefront/images/air-force-1.jpg" %}',
       af1Unsplash: '{% static "storefront/images/air-force-1.jpg" %}',
@@ -589,6 +591,15 @@
         image: REAL_PHOTOS.cherryBlossomTeeBlack
       },
       {
+        productId: 'vnt-midnight-ink-tee',
+        badge: 'APPAREL',
+        title: 'Midnight Ink Graphic Tee',
+        priceLabel: '$24.00 AUD',
+        subtitle: 'White & Black graphic T-shirt · S–XL',
+        category: 'CLOTHING',
+        image: REAL_PHOTOS.midnightInkTeeWhite
+      },
+      {
         productId: 'vnt-jpg-fragrance',
         badge: 'FRAGRANCES',
         title: 'Jean Paul Gaultier',
@@ -636,6 +647,7 @@
       'vnt-essentials-hoodie': { label: 'Fear of God product reference', url: 'https://fearofgod.com/products/essentials-classic-hoodie-192ho256862f-smoke-grey' },
       'vnt-sp5der-hoodie': { label: 'Photo reference', url: 'https://sp5der-official.com/collections/hoodies' },
       'vnt-cherry-blossom-tee': { label: 'Provided product photos', url: REAL_PHOTOS.cherryBlossomTeeBlack },
+      'vnt-midnight-ink-tee': { label: 'Provided product photos', url: REAL_PHOTOS.midnightInkTeeWhite },
       'vnt-air-force-1': { label: 'Nike product reference', url: 'https://www.nike.com/gb/t/air-force-1-07-mens-shoes-n8juM1H2/CW2288-111' },
       'vnt-comfort-slides': { label: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:2023_Klapki_Adidas_Yeezy_Slide_(2).jpg' }
     };
@@ -941,6 +953,34 @@
         reviews: []
       },
       {
+        id: 'vnt-midnight-ink-tee',
+        name: 'Midnight Ink Graphic Tee',
+        brand: 'VANTRO STREETWEAR',
+        category: 'CLOTHING',
+        price: 24.00,
+        stock: 24,
+        featured: true,
+        bestSeller: false,
+        isNew: true,
+        rating: null,
+        reviewCount: 0,
+        image: REAL_PHOTOS.midnightInkTeeWhite,
+        gallery: [REAL_PHOTOS.midnightInkTeeWhite, REAL_PHOTOS.midnightInkTeeBlack],
+        colors: ['White', 'Black'],
+        variantImages: {
+          White: REAL_PHOTOS.midnightInkTeeWhite,
+          Black: REAL_PHOTOS.midnightInkTeeBlack
+        },
+        sizes: ['S', 'M', 'L', 'XL'],
+        description: 'Midnight Ink graphic T-shirt with bold front and back lettering. Choose White or Black to preview the matching product photo.',
+        specs: {
+          'Style': 'Short-sleeve graphic T-shirt',
+          'Colour options': 'White, Black',
+          'Graphic': 'Front and back print'
+        },
+        reviews: []
+      },
+      {
         id: 'vnt-air-force-1',
         name: "Air Force 1 '07 Low — All Colour Variants",
         brand: 'Nike Sportswear',
@@ -1152,6 +1192,13 @@
       } else {
         state.products.push(JSON.parse(JSON.stringify(cherryBlossomTee)));
       }
+      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
+    }
+
+    // Add the new Midnight Ink tee to catalogs already stored in visitors' browsers.
+    const midnightInkTee = DEFAULT_PRODUCTS.find(product => product.id === 'vnt-midnight-ink-tee');
+    if (midnightInkTee && !state.products.some(product => product.id === midnightInkTee.id)) {
+      state.products.push(JSON.parse(JSON.stringify(midnightInkTee)));
       localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
     }
 
