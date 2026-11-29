@@ -8,11 +8,22 @@ SECRET_KEY = os.environ.get(
     "DJANGO_SECRET_KEY",
     "django-insecure-vantro-development-key-change-before-deployment",
 )
-DEBUG = os.environ.get("DJANGO_DEBUG", "true").lower() == "true"
+DEBUG = os.environ.get(
+    "DJANGO_DEBUG", "false" if os.environ.get("VERCEL") else "true"
+).lower() == "true"
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.environ.get(
-        "DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,testserver"
+    for host in (
+        "localhost,127.0.0.1,testserver," +
+        os.environ.get("DJANGO_ALLOWED_HOSTS", "") + "," +
+        ",".join(
+            os.environ.get(name, "")
+            for name in (
+                "VERCEL_URL",
+                "VERCEL_BRANCH_URL",
+                "VERCEL_PROJECT_PRODUCTION_URL",
+            )
+        )
     ).split(",")
     if host.strip()
 ]
